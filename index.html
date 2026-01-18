@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>🌲 Aventura na Floresta Encantada</title>
+    <title>Corrida dos Monstrinhos</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -16,20 +16,21 @@
         }
 
         :root {
-            --primary: #2d5a27;
-            --primary-light: #4a8c3f;
-            --secondary: #8b4513;
-            --gold: #ffd700;
-            --magic: #9b59b6;
-            --danger: #e74c3c;
-            --water: #3498db;
-            --grass: #27ae60;
-            --bg-gradient: linear-gradient(135deg, #1a472a 0%, #2d5a27 50%, #1a472a 100%);
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --accent: #fd79a8;
+            --gold: #fdcb6e;
+            --danger: #d63031;
+            --success: #00b894;
+            --warning: #e17055;
+            --info: #0984e3;
+            --dark: #2d3436;
+            --light: #dfe6e9;
         }
 
         body {
             font-family: 'Nunito', sans-serif;
-            background: var(--bg-gradient);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             min-height: 100vh;
             overflow-x: hidden;
             color: #fff;
@@ -53,57 +54,56 @@
         }
 
         .logo-container {
-            margin-bottom: 30px;
+            margin-bottom: 25px;
+        }
+
+        .mascot-large {
+            font-size: clamp(5rem, 20vw, 8rem);
+            animation: mascotBounce 2s ease-in-out infinite;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+        }
+
+        @keyframes mascotBounce {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
         }
 
         .game-title {
             font-family: 'Fredoka', sans-serif;
-            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-size: clamp(1.8rem, 7vw, 2.8rem);
             font-weight: 700;
-            text-shadow: 3px 3px 0 #1a472a, 5px 5px 10px rgba(0,0,0,0.3);
-            color: var(--gold);
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+            color: #fff;
             line-height: 1.2;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .game-subtitle {
-            font-size: clamp(1rem, 4vw, 1.3rem);
-            color: #a8e6a3;
+            font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+            color: rgba(255,255,255,0.9);
             font-weight: 600;
         }
 
-        .forest-icon {
-            font-size: clamp(4rem, 15vw, 6rem);
-            margin-bottom: 15px;
-            animation: float 3s ease-in-out infinite;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
         .setup-card {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 24px;
-            padding: 30px 25px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 25px 20px;
             width: 100%;
-            max-width: 380px;
-            border: 2px solid rgba(255,255,255,0.2);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            max-width: 360px;
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
         }
 
         .setup-section {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .setup-label {
             font-family: 'Fredoka', sans-serif;
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -116,14 +116,14 @@
         }
 
         .player-btn {
-            width: 60px;
-            height: 60px;
+            width: 55px;
+            height: 55px;
             border-radius: 16px;
             border: 3px solid rgba(255,255,255,0.3);
             background: rgba(255,255,255,0.1);
             color: #fff;
             font-family: 'Fredoka', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -131,7 +131,7 @@
 
         .player-btn:hover, .player-btn.selected {
             background: var(--gold);
-            color: #1a472a;
+            color: var(--dark);
             border-color: var(--gold);
             transform: scale(1.1);
         }
@@ -139,7 +139,7 @@
         .player-names {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .player-input-row {
@@ -149,25 +149,26 @@
         }
 
         .player-avatar {
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             flex-shrink: 0;
+            border: 2px solid rgba(255,255,255,0.5);
         }
 
         .player-input {
             flex: 1;
-            padding: 12px 16px;
+            padding: 12px 14px;
             border-radius: 12px;
             border: 2px solid rgba(255,255,255,0.2);
             background: rgba(255,255,255,0.1);
             color: #fff;
             font-family: 'Nunito', sans-serif;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
             outline: none;
             transition: all 0.3s ease;
@@ -179,22 +180,22 @@
 
         .player-input:focus {
             border-color: var(--gold);
-            background: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.2);
         }
 
         .start-btn {
             width: 100%;
-            padding: 18px;
+            padding: 16px;
             border-radius: 16px;
             border: none;
-            background: linear-gradient(135deg, var(--gold) 0%, #ffb347 100%);
-            color: #1a472a;
+            background: linear-gradient(135deg, var(--gold) 0%, #f9a825 100%);
+            color: var(--dark);
             font-family: 'Fredoka', sans-serif;
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 6px 20px rgba(255,215,0,0.4);
+            box-shadow: 0 6px 20px rgba(253,203,110,0.4);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -203,11 +204,7 @@
 
         .start-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(255,215,0,0.5);
-        }
-
-        .start-btn:active {
-            transform: translateY(0);
+            box-shadow: 0 10px 30px rgba(253,203,110,0.5);
         }
 
         /* ===== TELA DO JOGO ===== */
@@ -215,198 +212,241 @@
             display: none;
             min-height: 100vh;
             flex-direction: column;
-            padding: 10px;
-            padding-bottom: 200px;
+            padding: 8px;
+            padding-bottom: 220px;
         }
 
         .game-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 15px;
+            padding: 8px 12px;
             background: rgba(0,0,0,0.2);
-            border-radius: 16px;
-            margin-bottom: 10px;
+            border-radius: 14px;
+            margin-bottom: 8px;
         }
 
         .header-title {
             font-family: 'Fredoka', sans-serif;
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
             color: var(--gold);
         }
 
         .menu-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
             border: none;
-            background: rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.15);
             color: #fff;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             cursor: pointer;
             transition: all 0.3s ease;
         }
 
-        .menu-btn:hover {
-            background: rgba(255,255,255,0.2);
-        }
-
-        /* ===== TABULEIRO ===== */
-        .board-container {
+        /* ===== TABULEIRO SERPENTE ===== */
+        .board-wrapper {
             flex: 1;
             display: flex;
             justify-content: center;
             align-items: flex-start;
             overflow-y: auto;
-            padding: 10px 0;
+            padding: 5px;
         }
 
-        .board {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 6px;
+        .board-container {
+            position: relative;
             width: 100%;
-            max-width: 400px;
+            max-width: 380px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 24px;
             padding: 15px;
-            background: rgba(139,69,19,0.3);
-            border-radius: 20px;
-            border: 3px solid rgba(139,69,19,0.5);
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+
+        /* Mascote central */
+        .center-mascot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            z-index: 5;
+            animation: mascotIdle 3s ease-in-out infinite;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+            pointer-events: none;
+        }
+
+        @keyframes mascotIdle {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -55%) scale(1.05); }
+        }
+
+        .center-mascot.excited {
+            animation: mascotExcited 0.5s ease infinite;
+        }
+
+        @keyframes mascotExcited {
+            0%, 100% { transform: translate(-50%, -50%) rotate(-10deg) scale(1.1); }
+            50% { transform: translate(-50%, -50%) rotate(10deg) scale(1.1); }
+        }
+
+        /* Caminho serpente */
+        .path-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .path-row {
+            display: flex;
+            gap: 4px;
+        }
+
+        .path-row.reverse {
+            flex-direction: row-reverse;
         }
 
         .cell {
-            aspect-ratio: 1;
+            width: 48px;
+            height: 48px;
             border-radius: 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-size: 0.7rem;
-            font-weight: 700;
             position: relative;
             transition: all 0.3s ease;
             cursor: pointer;
-            border: 2px solid transparent;
-            min-height: 50px;
+            flex-shrink: 0;
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
         }
 
         .cell-number {
             position: absolute;
             top: 2px;
-            left: 5px;
-            font-size: 0.6rem;
+            left: 4px;
+            font-size: 0.55rem;
+            font-weight: 700;
             opacity: 0.8;
-            font-weight: 600;
         }
 
         .cell-icon {
-            font-size: 1.2rem;
-            margin-bottom: 2px;
+            font-size: 1.3rem;
         }
 
-        .cell-mini-text {
-            font-size: 0.5rem;
-            text-align: center;
-            line-height: 1.1;
-            max-width: 90%;
-            opacity: 0.9;
+        .spacer {
+            flex: 1;
         }
 
         /* Tipos de casas */
         .cell-normal {
-            background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
-            color: #1a472a;
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
         }
 
         .cell-start {
-            background: linear-gradient(135deg, var(--gold) 0%, #ffb347 100%);
-            color: #1a472a;
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
             border-color: #fff;
         }
 
         .cell-finish {
-            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
-            color: #fff;
-            border-color: var(--gold);
-            animation: pulse 2s infinite;
+            background: linear-gradient(135deg, #fdcb6e 0%, #f39c12 100%);
+            border-color: #fff;
+            animation: finishPulse 2s infinite;
         }
 
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.5); }
-            50% { box-shadow: 0 0 0 8px rgba(255,215,0,0); }
+        @keyframes finishPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(253,203,110,0.5); }
+            50% { box-shadow: 0 0 0 8px rgba(253,203,110,0); }
         }
 
         .cell-advance {
-            background: linear-gradient(135deg, #64b5f6 0%, #42a5f5 100%);
-            color: #fff;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
         }
 
         .cell-back {
-            background: linear-gradient(135deg, #ef5350 0%, #e53935 100%);
-            color: #fff;
+            background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);
         }
 
-        .cell-skip {
-            background: linear-gradient(135deg, #ffb74d 0%, #ffa726 100%);
-            color: #1a472a;
+        .cell-attack {
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
         }
 
-        .cell-bonus {
-            background: linear-gradient(135deg, #ba68c8 0%, #ab47bc 100%);
-            color: #fff;
+        .cell-swap {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+        }
+
+        .cell-duel {
+            background: linear-gradient(135deg, #e17055 0%, #d63031 100%);
+        }
+
+        .cell-shield {
+            background: linear-gradient(135deg, #55efc4 0%, #00b894 100%);
+        }
+
+        .cell-random {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            animation: rainbowShift 3s linear infinite;
+        }
+
+        @keyframes rainbowShift {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
         }
 
         .cell-trap {
-            background: linear-gradient(135deg, #8d6e63 0%, #795548 100%);
-            color: #fff;
+            background: linear-gradient(135deg, #636e72 0%, #2d3436 100%);
         }
 
-        .cell-teleport {
-            background: linear-gradient(135deg, #4dd0e1 0%, #26c6da 100%);
-            color: #1a472a;
-        }
-
-        .cell-mystery {
-            background: linear-gradient(135deg, #7e57c2 0%, #673ab7 100%);
-            color: #fff;
+        .cell-bonus {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
         }
 
         .cell:hover {
-            transform: scale(1.05);
-            z-index: 10;
+            transform: scale(1.1);
+            z-index: 20;
+        }
+
+        .cell.highlight {
+            animation: cellHighlight 0.4s ease;
+        }
+
+        @keyframes cellHighlight {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); box-shadow: 0 0 20px rgba(255,255,255,0.8); }
         }
 
         /* Jogadores no tabuleiro */
         .players-on-cell {
             position: absolute;
-            bottom: 2px;
+            bottom: 1px;
             display: flex;
-            gap: 2px;
+            gap: 1px;
             flex-wrap: wrap;
             justify-content: center;
-            max-width: 100%;
         }
 
         .player-token {
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             border-radius: 50%;
-            font-size: 0.6rem;
+            font-size: 0.5rem;
             display: flex;
             align-items: center;
             justify-content: center;
             border: 2px solid #fff;
             box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-            transition: all 0.5s ease;
+            transition: all 0.3s ease;
         }
 
-        .player-token.moving {
-            animation: tokenBounce 0.5s ease;
-        }
-
-        @keyframes tokenBounce {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.3) translateY(-5px); }
+        .player-token.shielded::after {
+            content: '🛡️';
+            position: absolute;
+            font-size: 0.4rem;
+            top: -5px;
+            right: -5px;
         }
 
         /* ===== PAINEL INFERIOR ===== */
@@ -415,131 +455,20 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(to top, rgba(26,71,42,0.98) 0%, rgba(26,71,42,0.95) 100%);
+            background: linear-gradient(to top, rgba(45,52,54,0.98) 0%, rgba(45,52,54,0.95) 100%);
             border-top-left-radius: 28px;
             border-top-right-radius: 28px;
-            padding: 15px 20px 25px;
+            padding: 12px 15px 22px;
             box-shadow: 0 -10px 40px rgba(0,0,0,0.4);
             backdrop-filter: blur(10px);
         }
 
-        .current-player-info {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 15px;
-        }
-
-        .current-avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            border: 3px solid #fff;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-
-        .current-details {
-            text-align: left;
-        }
-
-        .current-name {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 700;
-        }
-
-        .current-position {
-            font-size: 0.85rem;
-            opacity: 0.8;
-        }
-
-        .dice-area {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .dice-container {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-        }
-
-        .dice {
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(145deg, #ffffff 0%, #f0f0f0 100%);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            color: #1a472a;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.5);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            user-select: none;
-        }
-
-        .dice:hover:not(.rolling) {
-            transform: scale(1.05);
-        }
-
-        .dice.rolling {
-            animation: diceRoll 0.1s infinite;
-        }
-
-        @keyframes diceRoll {
-            0% { transform: rotate(0deg) scale(1); }
-            25% { transform: rotate(10deg) scale(1.05); }
-            50% { transform: rotate(0deg) scale(1); }
-            75% { transform: rotate(-10deg) scale(1.05); }
-            100% { transform: rotate(0deg) scale(1); }
-        }
-
-        .roll-btn {
-            padding: 14px 40px;
-            border-radius: 50px;
-            border: none;
-            background: linear-gradient(135deg, var(--gold) 0%, #ffb347 100%);
-            color: #1a472a;
-            font-family: 'Fredoka', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 6px 20px rgba(255,215,0,0.4);
-        }
-
-        .roll-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255,215,0,0.5);
-        }
-
-        .roll-btn:disabled {
-            background: #666;
-            color: #999;
-            cursor: not-allowed;
-            box-shadow: none;
-        }
-
-        .roll-btn:active:not(:disabled) {
-            transform: translateY(0);
-        }
-
-        /* ===== PLACAR DOS JOGADORES ===== */
         .players-bar {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             overflow-x: auto;
-            padding: 8px 0;
-            margin-bottom: 5px;
+            padding: 6px 0;
+            margin-bottom: 10px;
             scrollbar-width: none;
         }
 
@@ -551,32 +480,32 @@
             flex-shrink: 0;
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 8px 12px;
+            gap: 6px;
+            padding: 6px 10px;
             background: rgba(255,255,255,0.1);
-            border-radius: 12px;
+            border-radius: 10px;
             border: 2px solid transparent;
             transition: all 0.3s ease;
+            min-width: 80px;
         }
 
         .player-card.active {
             border-color: var(--gold);
-            background: rgba(255,215,0,0.2);
+            background: rgba(253,203,110,0.2);
         }
 
-        .player-card.winner {
-            background: linear-gradient(135deg, rgba(255,215,0,0.3) 0%, rgba(255,179,71,0.3) 100%);
-            border-color: var(--gold);
+        .player-card.shielded {
+            border-color: var(--success);
         }
 
         .card-avatar {
-            width: 32px;
-            height: 32px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
+            font-size: 0.9rem;
         }
 
         .card-info {
@@ -585,25 +514,121 @@
 
         .card-name {
             font-family: 'Fredoka', sans-serif;
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             font-weight: 600;
             white-space: nowrap;
         }
 
         .card-pos {
-            font-size: 0.7rem;
+            font-size: 0.6rem;
             opacity: 0.7;
         }
 
-        /* ===== MODAL DE EVENTO ===== */
-        .event-modal {
+        .current-player-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .current-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .current-details {
+            text-align: left;
+        }
+
+        .current-name {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .current-position {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .dice-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dice-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .dice {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(145deg, #ffffff 0%, #f0f0f0 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: var(--dark);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .dice.rolling {
+            animation: diceRoll 0.1s infinite;
+        }
+
+        @keyframes diceRoll {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(15deg) scale(1.05); }
+            50% { transform: rotate(0deg) scale(1); }
+            75% { transform: rotate(-15deg) scale(1.05); }
+        }
+
+        .roll-btn {
+            padding: 12px 35px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold) 0%, #f9a825 100%);
+            color: var(--dark);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(253,203,110,0.4);
+        }
+
+        .roll-btn:disabled {
+            background: #666;
+            color: #999;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* ===== MODAIS ===== */
+        .modal {
             display: none;
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0,0,0,0.8);
+            background: rgba(0,0,0,0.85);
             z-index: 1000;
             align-items: center;
             justify-content: center;
@@ -611,14 +636,14 @@
             animation: fadeIn 0.3s ease;
         }
 
-        .event-card {
-            background: linear-gradient(135deg, #2d5a27 0%, #1a472a 100%);
+        .modal-card {
+            background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
             border-radius: 24px;
-            padding: 30px 25px;
+            padding: 25px 20px;
             max-width: 340px;
             width: 100%;
             text-align: center;
-            border: 3px solid rgba(255,215,0,0.5);
+            border: 3px solid rgba(255,255,255,0.2);
             box-shadow: 0 20px 60px rgba(0,0,0,0.5);
             animation: modalPop 0.4s ease;
         }
@@ -628,106 +653,170 @@
             100% { transform: scale(1); opacity: 1; }
         }
 
-        .event-icon {
-            font-size: 4rem;
-            margin-bottom: 15px;
+        .modal-icon {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
             animation: float 2s ease-in-out infinite;
         }
 
-        .event-title {
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .modal-title {
             font-family: 'Fredoka', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 700;
             color: var(--gold);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
-        .event-description {
-            font-size: 1rem;
-            line-height: 1.5;
-            margin-bottom: 20px;
-            color: #a8e6a3;
+        .modal-description {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            color: rgba(255,255,255,0.9);
         }
 
-        .event-effect {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            padding: 10px 20px;
-            border-radius: 12px;
-            display: inline-block;
-            margin-bottom: 20px;
-        }
-
-        .effect-positive {
-            background: rgba(39,174,96,0.3);
-            color: #2ecc71;
-        }
-
-        .effect-negative {
-            background: rgba(231,76,60,0.3);
-            color: #e74c3c;
-        }
-
-        .effect-neutral {
-            background: rgba(241,196,15,0.3);
-            color: #f1c40f;
-        }
-
-        .event-close-btn {
-            width: 100%;
-            padding: 15px;
-            border-radius: 14px;
-            border: none;
-            background: linear-gradient(135deg, var(--gold) 0%, #ffb347 100%);
-            color: #1a472a;
+        .modal-effect {
             font-family: 'Fredoka', sans-serif;
             font-size: 1.1rem;
             font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .effect-positive { background: rgba(0,184,148,0.3); color: #55efc4; }
+        .effect-negative { background: rgba(214,48,49,0.3); color: #ff7675; }
+        .effect-neutral { background: rgba(253,203,110,0.3); color: #fdcb6e; }
+
+        .modal-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold) 0%, #f9a825 100%);
+            color: var(--dark);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 5px;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .modal-btn.secondary {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+        }
+
+        /* Seleção de jogador para ataque */
+        .player-select-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .player-select-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            border: 2px solid transparent;
             cursor: pointer;
             transition: all 0.3s ease;
         }
 
-        .event-close-btn:hover {
-            transform: scale(1.02);
+        .player-select-btn:hover {
+            border-color: var(--accent);
+            background: rgba(253,121,168,0.2);
+            transform: scale(1.05);
         }
 
-        /* ===== MODAL DE VITÓRIA ===== */
-        .victory-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.9);
-            z-index: 1001;
+        .player-select-btn .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            font-size: 1.3rem;
         }
 
+        .player-select-btn .name {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Duelo */
+        .duel-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .duel-player {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .duel-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            border: 3px solid #fff;
+        }
+
+        .duel-dice {
+            width: 45px;
+            height: 45px;
+            background: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .duel-vs {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--danger);
+        }
+
+        /* ===== VITÓRIA ===== */
         .victory-card {
-            background: linear-gradient(135deg, #1a472a 0%, #2d5a27 50%, #1a472a 100%);
-            border-radius: 28px;
-            padding: 40px 30px;
-            max-width: 360px;
-            width: 100%;
-            text-align: center;
+            background: linear-gradient(135deg, #2d3436 0%, #6c5ce7 100%);
             border: 4px solid var(--gold);
-            box-shadow: 0 0 60px rgba(255,215,0,0.5);
-            animation: victoryPop 0.6s ease;
-        }
-
-        @keyframes victoryPop {
-            0% { transform: scale(0); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
+            box-shadow: 0 0 60px rgba(253,203,110,0.5);
         }
 
         .victory-crown {
-            font-size: 5rem;
-            margin-bottom: 20px;
+            font-size: 4rem;
+            margin-bottom: 15px;
             animation: crownBounce 1s ease infinite;
         }
 
@@ -738,39 +827,19 @@
 
         .victory-title {
             font-family: 'Fredoka', sans-serif;
-            font-size: 2rem;
+            font-size: 1.8rem;
             font-weight: 700;
             color: var(--gold);
-            margin-bottom: 15px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
         }
 
         .winner-name {
             font-family: 'Fredoka', sans-serif;
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             font-weight: 700;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
-        .victory-btn {
-            padding: 16px 35px;
-            border-radius: 50px;
-            border: none;
-            background: linear-gradient(135deg, var(--gold) 0%, #ffb347 100%);
-            color: #1a472a;
-            font-family: 'Fredoka', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin: 5px;
-        }
-
-        .victory-btn:hover {
-            transform: scale(1.05);
-        }
-
-        /* ===== CONFETES ===== */
         .confetti {
             position: fixed;
             width: 10px;
@@ -781,90 +850,28 @@
         }
 
         @keyframes confettiFall {
-            to {
-                transform: translateY(100vh) rotate(720deg);
-            }
+            to { transform: translateY(100vh) rotate(720deg); }
         }
 
-        /* ===== ANIMAÇÃO DE MOVIMENTO ===== */
-        .cell.highlight {
-            animation: cellHighlight 0.5s ease;
-        }
-
-        @keyframes cellHighlight {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); box-shadow: 0 0 20px rgba(255,215,0,0.8); }
-        }
-
-        /* ===== RESPONSIVIDADE ===== */
-        @media (max-width: 380px) {
-            .board {
-                gap: 4px;
-                padding: 10px;
-            }
-
+        /* Responsividade */
+        @media (max-width: 360px) {
             .cell {
-                min-height: 45px;
-                border-radius: 10px;
+                width: 42px;
+                height: 42px;
             }
-
             .cell-icon {
-                font-size: 1rem;
+                font-size: 1.1rem;
             }
-
-            .cell-mini-text {
-                display: none;
-            }
-
-            .dice {
-                width: 60px;
-                height: 60px;
-                font-size: 2rem;
-            }
-
-            .bottom-panel {
-                padding: 12px 15px 20px;
+            .center-mascot {
+                font-size: 3rem;
             }
         }
 
-        @media (min-width: 500px) {
-            .board {
-                max-width: 450px;
-            }
-
+        @media (min-width: 400px) {
             .cell {
-                min-height: 60px;
+                width: 52px;
+                height: 52px;
             }
-        }
-
-        /* Scrollbar bonita */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: rgba(255,255,255,0.1);
-            border-radius: 3px;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: rgba(255,255,255,0.3);
-            border-radius: 3px;
-        }
-
-        /* Tooltip para casas */
-        .cell-tooltip {
-            display: none;
-            position: fixed;
-            background: rgba(0,0,0,0.9);
-            color: #fff;
-            padding: 10px 15px;
-            border-radius: 10px;
-            font-size: 0.85rem;
-            z-index: 100;
-            max-width: 200px;
-            text-align: center;
-            pointer-events: none;
         }
     </style>
 </head>
@@ -872,14 +879,14 @@
     <!-- TELA INICIAL -->
     <div class="start-screen" id="startScreen">
         <div class="logo-container">
-            <div class="forest-icon">🏰</div>
-            <h1 class="game-title">Aventura na Floresta Encantada</h1>
-            <p class="game-subtitle">Um jogo de tabuleiro mágico!</p>
+            <div class="mascot-large">👾</div>
+            <h1 class="game-title">Corrida dos Monstrinhos</h1>
+            <p class="game-subtitle">Quem vai chegar primeiro ao castelo?</p>
         </div>
 
         <div class="setup-card">
             <div class="setup-section">
-                <div class="setup-label">👥 Quantos aventureiros?</div>
+                <div class="setup-label">👥 Quantos jogadores?</div>
                 <div class="player-selector">
                     <button class="player-btn" data-players="2">2</button>
                     <button class="player-btn" data-players="3">3</button>
@@ -888,15 +895,13 @@
             </div>
 
             <div class="setup-section">
-                <div class="setup-label">✨ Nomes dos heróis</div>
-                <div class="player-names" id="playerNames">
-                    <!-- Preenchido via JS -->
-                </div>
+                <div class="setup-label">✨ Nomes dos jogadores</div>
+                <div class="player-names" id="playerNames"></div>
             </div>
 
             <button class="start-btn" id="startBtn">
-                <span>Iniciar Aventura</span>
-                <span>⚔️</span>
+                <span>Começar!</span>
+                <span>🎮</span>
             </button>
         </div>
     </div>
@@ -904,25 +909,20 @@
     <!-- TELA DO JOGO -->
     <div class="game-screen" id="gameScreen">
         <div class="game-header">
-            <span class="header-title">🌲 Floresta Encantada</span>
+            <span class="header-title">👾 Corrida dos Monstrinhos</span>
             <button class="menu-btn" id="menuBtn">🏠</button>
         </div>
 
-        <div class="board-container">
-            <div class="board" id="board">
-                <!-- Preenchido via JS -->
+        <div class="board-wrapper">
+            <div class="board-container">
+                <div class="center-mascot" id="centerMascot">👾</div>
+                <div class="path-container" id="pathContainer"></div>
             </div>
         </div>
 
         <div class="bottom-panel">
-            <div class="players-bar" id="playersBar">
-                <!-- Preenchido via JS -->
-            </div>
-
-            <div class="current-player-info" id="currentPlayerInfo">
-                <!-- Preenchido via JS -->
-            </div>
-
+            <div class="players-bar" id="playersBar"></div>
+            <div class="current-player-info" id="currentPlayerInfo"></div>
             <div class="dice-area">
                 <div class="dice-container">
                     <div class="dice" id="dice">🎲</div>
@@ -933,208 +933,115 @@
     </div>
 
     <!-- MODAL DE EVENTO -->
-    <div class="event-modal" id="eventModal">
-        <div class="event-card">
-            <div class="event-icon" id="eventIcon">🌟</div>
-            <h2 class="event-title" id="eventTitle">Evento!</h2>
-            <p class="event-description" id="eventDescription">Descrição do evento</p>
-            <div class="event-effect" id="eventEffect">+3 casas</div>
-            <button class="event-close-btn" id="eventCloseBtn">Continuar ➜</button>
+    <div class="modal" id="eventModal">
+        <div class="modal-card">
+            <div class="modal-icon" id="eventIcon">🌟</div>
+            <h2 class="modal-title" id="eventTitle">Evento!</h2>
+            <p class="modal-description" id="eventDescription">Descrição</p>
+            <div class="modal-effect" id="eventEffect">Efeito</div>
+            <button class="modal-btn" id="eventCloseBtn">Continuar ➜</button>
+        </div>
+    </div>
+
+    <!-- MODAL SELEÇÃO DE JOGADOR -->
+    <div class="modal" id="selectPlayerModal">
+        <div class="modal-card">
+            <div class="modal-icon" id="selectIcon">😈</div>
+            <h2 class="modal-title" id="selectTitle">Escolha uma vítima!</h2>
+            <p class="modal-description" id="selectDescription">Quem vai sofrer?</p>
+            <div class="player-select-grid" id="playerSelectGrid"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DE DUELO -->
+    <div class="modal" id="duelModal">
+        <div class="modal-card">
+            <div class="modal-icon">⚔️</div>
+            <h2 class="modal-title">DUELO!</h2>
+            <p class="modal-description">Cada um joga o dado. Quem tirar mais, vence!</p>
+            <div class="duel-container" id="duelContainer"></div>
+            <div id="duelResult" style="margin-bottom: 15px;"></div>
+            <button class="modal-btn" id="duelRollBtn">Jogar Dados!</button>
+            <button class="modal-btn secondary" id="duelCloseBtn" style="display: none;">Continuar</button>
         </div>
     </div>
 
     <!-- MODAL DE VITÓRIA -->
-    <div class="victory-modal" id="victoryModal">
-        <div class="victory-card">
+    <div class="modal" id="victoryModal">
+        <div class="modal-card victory-card">
             <div class="victory-crown">👑</div>
             <h2 class="victory-title">VITÓRIA!</h2>
             <p class="winner-name" id="winnerName">Jogador</p>
-            <p style="margin-bottom: 20px; color: #a8e6a3;">completou a aventura!</p>
-            <button class="victory-btn" id="playAgainBtn">Jogar Novamente 🔄</button>
-            <button class="victory-btn" id="backToMenuBtn">Menu 🏠</button>
+            <p style="margin-bottom: 20px; opacity: 0.8;">Chegou ao castelo primeiro!</p>
+            <button class="modal-btn" id="playAgainBtn">Jogar Novamente 🔄</button>
+            <button class="modal-btn secondary" id="backToMenuBtn">Menu 🏠</button>
         </div>
     </div>
 
-    <div class="cell-tooltip" id="cellTooltip"></div>
-
     <script>
-        // ===== CONFIGURAÇÃO DO JOGO =====
+        // ===== CONFIGURAÇÃO =====
         const PLAYER_AVATARS = ['🦊', '🐸', '🦉', '🐰'];
         const PLAYER_COLORS = ['#e74c3c', '#3498db', '#9b59b6', '#27ae60'];
         const PLAYER_DEFAULT_NAMES = ['Raposa', 'Sapo', 'Coruja', 'Coelho'];
-        const TOTAL_CELLS = 36;
+        const TOTAL_CELLS = 30;
         const DICE_FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+        const CELLS_PER_ROW = 6;
 
-        // Definição das casas especiais com tema de floresta
+        // Casas especiais com interações entre jogadores
         const SPECIAL_CELLS = {
-            1: { type: 'start', icon: '🏁', title: 'Início', text: 'Partida' },
-            36: { type: 'finish', icon: '🏰', title: 'Castelo', text: 'Chegada!' },
+            1: { type: 'start', icon: '🚀', title: 'Largada!' },
+            30: { type: 'finish', icon: '🏰', title: 'Castelo!' },
 
-            // Casas de AVANÇO (positivas)
-            5: {
-                type: 'advance',
-                icon: '🦋',
-                title: 'Borboleta Mágica',
-                text: '+3',
-                effect: 3,
-                description: 'Uma borboleta encantada te carrega pelo vento da floresta!'
-            },
-            12: {
-                type: 'advance',
-                icon: '🌈',
-                title: 'Arco-Íris',
-                text: '+4',
-                effect: 4,
-                description: 'Você encontrou um arco-íris e deslizou até o outro lado!'
-            },
-            20: {
-                type: 'advance',
-                icon: '🦅',
-                title: 'Águia Amiga',
-                text: '+5',
-                effect: 5,
-                description: 'Uma águia majestosa te leva em suas costas!'
-            },
-            28: {
-                type: 'advance',
-                icon: '✨',
-                title: 'Pó de Fada',
-                text: '+3',
-                effect: 3,
-                description: 'Fadas espalharam pó mágico em você!'
-            },
+            // AVANÇO
+            4: { type: 'advance', icon: '🚀', effect: 3, title: 'Foguete!', desc: 'Whoosh! Você disparou 3 casas!' },
+            14: { type: 'advance', icon: '🌈', effect: 4, title: 'Arco-íris!', desc: 'Deslizou pelo arco-íris!' },
+            22: { type: 'advance', icon: '⚡', effect: 3, title: 'Raio!', desc: 'Velocidade da luz!' },
 
-            // Casas de RETORNO (negativas)
-            8: {
-                type: 'back',
-                icon: '🕸️',
-                title: 'Teia de Aranha',
-                text: '-2',
-                effect: -2,
-                description: 'Você ficou preso em uma teia gigante!'
-            },
-            15: {
-                type: 'back',
-                icon: '🐺',
-                title: 'Lobo Assustador',
-                text: '-3',
-                effect: -3,
-                description: 'Um lobo apareceu e você correu de volta!'
-            },
-            24: {
-                type: 'back',
-                icon: '🌪️',
-                title: 'Ventania',
-                text: '-4',
-                effect: -4,
-                description: 'Um vento forte te empurrou para trás!'
-            },
-            32: {
-                type: 'back',
-                icon: '👻',
-                title: 'Fantasma',
-                text: '-3',
-                effect: -3,
-                description: 'Um fantasma travesso pregou uma peça em você!'
-            },
+            // VOLTA
+            8: { type: 'back', icon: '🍌', effect: -2, title: 'Banana!', desc: 'Escorregou na casca!' },
+            18: { type: 'back', icon: '👻', effect: -3, title: 'Fantasma!', desc: 'Buuu! Que susto!' },
+            26: { type: 'back', icon: '🕳️', effect: -2, title: 'Buraco!', desc: 'Caiu num buraco!' },
 
-            // Casas de PULAR VEZ
-            10: {
-                type: 'skip',
-                icon: '😴',
-                title: 'Cogumelo Sonífero',
-                text: 'Pula vez',
-                effect: 'skip',
-                description: 'Você comeu um cogumelo e dormiu! Perde a próxima jogada.'
-            },
-            22: {
-                type: 'skip',
-                icon: '🐌',
-                title: 'Lesma Preguiçosa',
-                text: 'Pula vez',
-                effect: 'skip',
-                description: 'Uma lesma mágica te deixou super lento!'
-            },
+            // ATAQUE - Manda adversário voltar
+            6: { type: 'attack', icon: '💣', title: 'Bomba!', desc: 'Escolha alguém para explodir e voltar 4 casas!', attackEffect: -4 },
+            16: { type: 'attack', icon: '👊', title: 'Soco!', desc: 'Dê um soco em alguém e mande voltar 3 casas!', attackEffect: -3 },
+            24: { type: 'attack', icon: '🌪️', title: 'Tornado!', desc: 'Jogue alguém pra trás com o tornado! -5 casas!', attackEffect: -5 },
 
-            // Casas BÔNUS (joga de novo)
-            7: {
-                type: 'bonus',
-                icon: '⭐',
-                title: 'Estrela Cadente',
-                text: 'Joga +1',
-                effect: 'extra',
-                description: 'Você fez um pedido para uma estrela! Jogue novamente!'
-            },
-            18: {
-                type: 'bonus',
-                icon: '🍀',
-                title: 'Trevo de 4 Folhas',
-                text: 'Joga +1',
-                effect: 'extra',
-                description: 'Que sorte! Você encontrou um trevo mágico! Jogue novamente!'
-            },
-            30: {
-                type: 'bonus',
-                icon: '🎁',
-                title: 'Baú do Tesouro',
-                text: 'Joga +1',
-                effect: 'extra',
-                description: 'Um baú cheio de magia! Você ganha mais uma jogada!'
-            },
+            // TROCA - Troca de posição
+            10: { type: 'swap', icon: '🔄', title: 'Troca-Troca!', desc: 'Escolha alguém para trocar de lugar!' },
+            20: { type: 'swap', icon: '🎭', title: 'Máscaras!', desc: 'Troque de posição com outro jogador!' },
 
-            // Casas de TELETRANSPORTE
-            6: {
-                type: 'teleport',
-                icon: '🌀',
-                title: 'Portal Mágico',
-                text: '→ 14',
-                effect: 14,
-                description: 'Um portal te transportou para outra parte da floresta!'
-            },
-            26: {
-                type: 'teleport',
-                icon: '🚪',
-                title: 'Porta Secreta',
-                text: '→ 19',
-                effect: 19,
-                description: 'Ops! Uma porta secreta te levou de volta!'
-            },
+            // DUELO - Joga dado contra adversário
+            12: { type: 'duel', icon: '⚔️', title: 'Duelo!', desc: 'Desafie alguém! Quem perder volta 3 casas!' },
+            28: { type: 'duel', icon: '🎯', title: 'Desafio Final!', desc: 'Duelo! O perdedor volta 4 casas!' },
 
-            // Casas MISTÉRIO (efeito aleatório)
-            4: {
-                type: 'mystery',
-                icon: '❓',
-                title: 'Cogumelo Misterioso',
-                text: '???',
-                effect: 'mystery',
-                description: 'O que será que vai acontecer?'
-            },
-            16: {
-                type: 'mystery',
-                icon: '🔮',
-                title: 'Bola de Cristal',
-                text: '???',
-                effect: 'mystery',
-                description: 'O destino é imprevisível...'
-            },
-            34: {
-                type: 'mystery',
-                icon: '🎭',
-                title: 'Máscara Encantada',
-                text: '???',
-                effect: 'mystery',
-                description: 'Uma surpresa te aguarda!'
-            }
+            // ESCUDO - Proteção
+            5: { type: 'shield', icon: '🛡️', title: 'Escudo!', desc: 'Você está protegido do próximo ataque!' },
+            15: { type: 'shield', icon: '✨', title: 'Magia!', desc: 'Um feitiço te protege!' },
+
+            // ARMADILHA
+            9: { type: 'trap', icon: '🕸️', title: 'Teia!', desc: 'Preso na teia! Perde a próxima vez.' },
+            21: { type: 'trap', icon: '😴', title: 'Soneca!', desc: 'Que sono... Perde a vez!' },
+
+            // BÔNUS - Joga de novo
+            3: { type: 'bonus', icon: '⭐', title: 'Estrela!', desc: 'Que sorte! Jogue de novo!' },
+            13: { type: 'bonus', icon: '🍀', title: 'Trevo!', desc: 'Sorte grande! Mais uma jogada!' },
+            25: { type: 'bonus', icon: '🎁', title: 'Presente!', desc: 'Ganhou outra chance!' },
+
+            // RANDOM - Efeito aleatório
+            7: { type: 'random', icon: '❓', title: 'Mistério!', desc: 'O que será?' },
+            17: { type: 'random', icon: '🎰', title: 'Roleta!', desc: 'Girando...' },
+            27: { type: 'random', icon: '🔮', title: 'Bola Mágica!', desc: 'Veja seu destino!' },
         };
 
-        // Efeitos possíveis para casas mistério
-        const MYSTERY_EFFECTS = [
-            { effect: 3, icon: '🎉', title: 'Sorte!', description: 'Os espíritos da floresta te abençoaram!', type: 'positive' },
-            { effect: -2, icon: '💨', title: 'Ops!', description: 'Uma rajada de vento te empurrou!', type: 'negative' },
-            { effect: 'extra', icon: '🌟', title: 'Bônus!', description: 'Você ganhou uma jogada extra!', type: 'positive' },
-            { effect: 'skip', icon: '🌙', title: 'Soneca', description: 'Você tirou um cochilo. Perde a vez!', type: 'negative' },
-            { effect: 0, icon: '😌', title: 'Nada aconteceu', description: 'Os espíritos te deixaram em paz.', type: 'neutral' },
-            { effect: 5, icon: '🚀', title: 'Super Sorte!', description: 'Magia poderosa te impulsionou!', type: 'positive' },
+        const RANDOM_EFFECTS = [
+            { effect: 4, text: '+4 casas!', type: 'positive', icon: '🚀' },
+            { effect: -3, text: '-3 casas!', type: 'negative', icon: '💨' },
+            { effect: 'bonus', text: 'Jogue de novo!', type: 'positive', icon: '🎲' },
+            { effect: 'skip', text: 'Perde a vez!', type: 'negative', icon: '😴' },
+            { effect: 0, text: 'Nada aconteceu!', type: 'neutral', icon: '😌' },
+            { effect: 'shield', text: 'Ganhou escudo!', type: 'positive', icon: '🛡️' },
+            { effect: 'everyone-back', text: 'Todos voltam 2!', type: 'positive', icon: '😈' },
         ];
 
         // ===== ESTADO DO JOGO =====
@@ -1144,20 +1051,13 @@
             currentPlayer: 0,
             isRolling: false,
             skipNextTurn: [],
-            gameOver: false
+            shields: [],
+            gameOver: false,
+            pendingAction: null
         };
 
         // ===== ELEMENTOS DOM =====
-        const startScreen = document.getElementById('startScreen');
-        const gameScreen = document.getElementById('gameScreen');
-        const playerNamesDiv = document.getElementById('playerNames');
-        const board = document.getElementById('board');
-        const playersBar = document.getElementById('playersBar');
-        const currentPlayerInfo = document.getElementById('currentPlayerInfo');
-        const dice = document.getElementById('dice');
-        const rollBtn = document.getElementById('rollBtn');
-        const eventModal = document.getElementById('eventModal');
-        const victoryModal = document.getElementById('victoryModal');
+        const $ = id => document.getElementById(id);
 
         // ===== INICIALIZAÇÃO =====
         function init() {
@@ -1178,7 +1078,7 @@
         }
 
         function updatePlayerInputs() {
-            playerNamesDiv.innerHTML = '';
+            $('playerNames').innerHTML = '';
             for (let i = 0; i < gameState.numPlayers; i++) {
                 const row = document.createElement('div');
                 row.className = 'player-input-row';
@@ -1186,28 +1086,28 @@
                     <div class="player-avatar" style="background: ${PLAYER_COLORS[i]}">${PLAYER_AVATARS[i]}</div>
                     <input type="text" class="player-input" placeholder="${PLAYER_DEFAULT_NAMES[i]}" data-player="${i}">
                 `;
-                playerNamesDiv.appendChild(row);
+                $('playerNames').appendChild(row);
             }
         }
 
         function setupEventListeners() {
-            document.getElementById('startBtn').addEventListener('click', startGame);
-            document.getElementById('menuBtn').addEventListener('click', backToMenu);
-            rollBtn.addEventListener('click', rollDice);
-            dice.addEventListener('click', rollDice);
-            document.getElementById('eventCloseBtn').addEventListener('click', closeEventModal);
-            document.getElementById('playAgainBtn').addEventListener('click', restartGame);
-            document.getElementById('backToMenuBtn').addEventListener('click', backToMenu);
+            $('startBtn').addEventListener('click', startGame);
+            $('menuBtn').addEventListener('click', backToMenu);
+            $('rollBtn').addEventListener('click', rollDice);
+            $('dice').addEventListener('click', rollDice);
+            $('eventCloseBtn').addEventListener('click', closeEventModal);
+            $('playAgainBtn').addEventListener('click', restartGame);
+            $('backToMenuBtn').addEventListener('click', backToMenu);
+            $('duelRollBtn').addEventListener('click', executeDuel);
+            $('duelCloseBtn').addEventListener('click', closeDuelModal);
         }
 
         // ===== INICIAR JOGO =====
         function startGame() {
-            // Coletar nomes dos jogadores
             gameState.players = [];
             document.querySelectorAll('.player-input').forEach((input, i) => {
-                const name = input.value.trim() || PLAYER_DEFAULT_NAMES[i];
                 gameState.players.push({
-                    name: name,
+                    name: input.value.trim() || PLAYER_DEFAULT_NAMES[i],
                     avatar: PLAYER_AVATARS[i],
                     color: PLAYER_COLORS[i],
                     position: 1
@@ -1216,365 +1116,615 @@
 
             gameState.currentPlayer = 0;
             gameState.skipNextTurn = new Array(gameState.numPlayers).fill(false);
+            gameState.shields = new Array(gameState.numPlayers).fill(false);
             gameState.gameOver = false;
 
-            // Trocar telas
-            startScreen.style.display = 'none';
-            gameScreen.style.display = 'flex';
+            $('startScreen').style.display = 'none';
+            $('gameScreen').style.display = 'flex';
 
-            // Construir tabuleiro
             buildBoard();
-            updatePlayersBar();
-            updateCurrentPlayerDisplay();
-            renderPlayerTokens();
+            updateUI();
         }
 
-        // ===== CONSTRUIR TABULEIRO =====
+        // ===== CONSTRUIR TABULEIRO SERPENTE =====
         function buildBoard() {
-            board.innerHTML = '';
+            const container = $('pathContainer');
+            container.innerHTML = '';
 
-            // Ordem das casas em formato serpente (vai e volta)
-            const cellOrder = [];
-            for (let row = 0; row < 6; row++) {
-                if (row % 2 === 0) {
-                    // Esquerda para direita
-                    for (let col = 0; col < 6; col++) {
-                        cellOrder.push(row * 6 + col + 1);
+            // Criar linhas em formato serpente
+            const numRows = Math.ceil(TOTAL_CELLS / CELLS_PER_ROW);
+            let cellNum = 1;
+
+            for (let row = 0; row < numRows; row++) {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = `path-row ${row % 2 === 1 ? 'reverse' : ''}`;
+
+                // Adicionar espaçador para criar o espaço central nas linhas do meio
+                const isMiddleRow = row >= 1 && row <= numRows - 2;
+
+                if (isMiddleRow && row % 2 === 0) {
+                    // Células à esquerda
+                    for (let i = 0; i < 2 && cellNum <= TOTAL_CELLS; i++) {
+                        rowDiv.appendChild(createCell(cellNum++));
+                    }
+                    // Espaço central
+                    const spacer = document.createElement('div');
+                    spacer.className = 'spacer';
+                    rowDiv.appendChild(spacer);
+                    // Células à direita
+                    for (let i = 0; i < 2 && cellNum <= TOTAL_CELLS; i++) {
+                        rowDiv.appendChild(createCell(cellNum++));
+                    }
+                } else if (isMiddleRow && row % 2 === 1) {
+                    // Células à direita (reversed)
+                    for (let i = 0; i < 2 && cellNum <= TOTAL_CELLS; i++) {
+                        rowDiv.appendChild(createCell(cellNum++));
+                    }
+                    // Espaço central
+                    const spacer = document.createElement('div');
+                    spacer.className = 'spacer';
+                    rowDiv.appendChild(spacer);
+                    // Células à esquerda (reversed)
+                    for (let i = 0; i < 2 && cellNum <= TOTAL_CELLS; i++) {
+                        rowDiv.appendChild(createCell(cellNum++));
                     }
                 } else {
-                    // Direita para esquerda
-                    for (let col = 5; col >= 0; col--) {
-                        cellOrder.push(row * 6 + col + 1);
+                    // Linhas normais (primeira e última)
+                    for (let i = 0; i < CELLS_PER_ROW && cellNum <= TOTAL_CELLS; i++) {
+                        rowDiv.appendChild(createCell(cellNum++));
                     }
                 }
+
+                container.appendChild(rowDiv);
             }
 
-            // Criar células
-            for (let i = 0; i < TOTAL_CELLS; i++) {
-                const cellNum = cellOrder[i];
-                const cell = document.createElement('div');
-                const special = SPECIAL_CELLS[cellNum];
+            renderTokens();
+        }
 
-                cell.className = `cell cell-${special ? special.type : 'normal'}`;
-                cell.dataset.cell = cellNum;
+        function createCell(num) {
+            const cell = document.createElement('div');
+            const special = SPECIAL_CELLS[num];
+            const type = special ? special.type : 'normal';
 
-                if (special) {
-                    cell.innerHTML = `
-                        <span class="cell-number">${cellNum}</span>
-                        <span class="cell-icon">${special.icon}</span>
-                        <span class="cell-mini-text">${special.text}</span>
-                        <div class="players-on-cell"></div>
-                    `;
-                } else {
-                    cell.innerHTML = `
-                        <span class="cell-number">${cellNum}</span>
-                        <span class="cell-icon">🌿</span>
-                        <div class="players-on-cell"></div>
-                    `;
-                }
+            cell.className = `cell cell-${type}`;
+            cell.dataset.cell = num;
+            cell.innerHTML = `
+                <span class="cell-number">${num}</span>
+                <span class="cell-icon">${special ? special.icon : '🌿'}</span>
+                <div class="players-on-cell"></div>
+            `;
 
-                // Tooltip ao tocar/hover
-                cell.addEventListener('click', (e) => showCellInfo(cellNum, e));
+            cell.addEventListener('click', () => showCellInfo(num));
+            return cell;
+        }
 
-                board.appendChild(cell);
+        function showCellInfo(num) {
+            const special = SPECIAL_CELLS[num];
+            if (special && special.desc) {
+                showEvent({
+                    icon: special.icon,
+                    title: special.title,
+                    description: special.desc,
+                    effectText: '',
+                    type: 'neutral'
+                }, null, true);
             }
         }
 
-        function showCellInfo(cellNum, e) {
-            const special = SPECIAL_CELLS[cellNum];
-            const tooltip = document.getElementById('cellTooltip');
-
-            if (special && special.description) {
-                tooltip.textContent = `${special.title}: ${special.description}`;
-                tooltip.style.display = 'block';
-                tooltip.style.left = `${Math.min(e.clientX, window.innerWidth - 210)}px`;
-                tooltip.style.top = `${e.clientY - 50}px`;
-
-                setTimeout(() => {
-                    tooltip.style.display = 'none';
-                }, 2000);
-            }
+        // ===== ATUALIZAR UI =====
+        function updateUI() {
+            updatePlayersBar();
+            updateCurrentPlayer();
+            renderTokens();
         }
 
-        // ===== ATUALIZAR INTERFACE =====
         function updatePlayersBar() {
-            playersBar.innerHTML = gameState.players.map((player, i) => `
-                <div class="player-card ${i === gameState.currentPlayer ? 'active' : ''}" id="playerCard${i}">
-                    <div class="card-avatar" style="background: ${player.color}">${player.avatar}</div>
+            $('playersBar').innerHTML = gameState.players.map((p, i) => `
+                <div class="player-card ${i === gameState.currentPlayer ? 'active' : ''} ${gameState.shields[i] ? 'shielded' : ''}">
+                    <div class="card-avatar" style="background: ${p.color}">${p.avatar}</div>
                     <div class="card-info">
-                        <div class="card-name">${player.name}</div>
-                        <div class="card-pos">Casa ${player.position}</div>
+                        <div class="card-name">${p.name} ${gameState.shields[i] ? '🛡️' : ''}</div>
+                        <div class="card-pos">Casa ${p.position}</div>
                     </div>
                 </div>
             `).join('');
         }
 
-        function updateCurrentPlayerDisplay() {
-            const player = gameState.players[gameState.currentPlayer];
-            currentPlayerInfo.innerHTML = `
-                <div class="current-avatar" style="background: ${player.color}">${player.avatar}</div>
+        function updateCurrentPlayer() {
+            const p = gameState.players[gameState.currentPlayer];
+            $('currentPlayerInfo').innerHTML = `
+                <div class="current-avatar" style="background: ${p.color}">${p.avatar}</div>
                 <div class="current-details">
-                    <div class="current-name" style="color: ${player.color}">${player.name}</div>
-                    <div class="current-position">Casa ${player.position} de ${TOTAL_CELLS}</div>
+                    <div class="current-name" style="color: ${p.color}">${p.name}</div>
+                    <div class="current-position">Casa ${p.position} / ${TOTAL_CELLS}</div>
                 </div>
             `;
         }
 
-        function renderPlayerTokens() {
-            // Limpar todos os tokens
+        function renderTokens() {
             document.querySelectorAll('.players-on-cell').forEach(el => el.innerHTML = '');
-
-            // Adicionar tokens nas posições corretas
-            gameState.players.forEach((player, i) => {
-                const cell = document.querySelector(`[data-cell="${player.position}"] .players-on-cell`);
+            gameState.players.forEach((p, i) => {
+                const cell = document.querySelector(`[data-cell="${p.position}"] .players-on-cell`);
                 if (cell) {
                     const token = document.createElement('div');
-                    token.className = 'player-token';
-                    token.id = `token${i}`;
-                    token.style.background = player.color;
-                    token.textContent = player.avatar;
+                    token.className = `player-token ${gameState.shields[i] ? 'shielded' : ''}`;
+                    token.style.background = p.color;
+                    token.textContent = p.avatar;
                     cell.appendChild(token);
                 }
             });
         }
 
-        // ===== LANÇAR DADO =====
+        // ===== JOGAR DADO =====
         async function rollDice() {
             if (gameState.isRolling || gameState.gameOver) return;
 
-            // Verificar se jogador atual pula a vez
-            if (gameState.skipNextTurn[gameState.currentPlayer]) {
-                gameState.skipNextTurn[gameState.currentPlayer] = false;
+            const current = gameState.currentPlayer;
+
+            // Verificar se pula vez
+            if (gameState.skipNextTurn[current]) {
+                gameState.skipNextTurn[current] = false;
                 showEvent({
                     icon: '😴',
-                    title: 'Vez Pulada!',
-                    description: `${gameState.players[gameState.currentPlayer].name} estava descansando e perdeu a vez.`,
-                    effect: 0,
-                    type: 'neutral'
-                }, () => {
-                    nextPlayer();
-                });
+                    title: 'Pulou a vez!',
+                    description: `${gameState.players[current].name} estava dormindo...`,
+                    effectText: 'Zzz...',
+                    type: 'negative'
+                }, () => nextTurn());
                 return;
             }
 
             gameState.isRolling = true;
-            rollBtn.disabled = true;
-            dice.classList.add('rolling');
+            $('rollBtn').disabled = true;
+            $('dice').classList.add('rolling');
+            $('centerMascot').classList.add('excited');
 
-            // Animação do dado
-            const rollDuration = 1000;
-            const intervalTime = 100;
-            let elapsed = 0;
+            // Animação
+            await new Promise(resolve => {
+                let elapsed = 0;
+                const interval = setInterval(() => {
+                    $('dice').textContent = DICE_FACES[Math.floor(Math.random() * 6)];
+                    elapsed += 100;
+                    if (elapsed >= 1000) {
+                        clearInterval(interval);
+                        resolve();
+                    }
+                }, 100);
+            });
 
-            const rollInterval = setInterval(() => {
-                dice.textContent = DICE_FACES[Math.floor(Math.random() * 6)];
-                elapsed += intervalTime;
+            const result = Math.floor(Math.random() * 6) + 1;
+            $('dice').textContent = DICE_FACES[result - 1];
+            $('dice').classList.remove('rolling');
+            $('centerMascot').classList.remove('excited');
 
-                if (elapsed >= rollDuration) {
-                    clearInterval(rollInterval);
-                    const result = Math.floor(Math.random() * 6) + 1;
-                    dice.textContent = DICE_FACES[result - 1];
-                    dice.classList.remove('rolling');
-
-                    setTimeout(() => movePlayer(result), 300);
-                }
-            }, intervalTime);
+            await delay(300);
+            await movePlayer(result);
         }
 
-        // ===== MOVER JOGADOR =====
         async function movePlayer(steps) {
             const player = gameState.players[gameState.currentPlayer];
             const startPos = player.position;
-            let newPos = Math.min(startPos + steps, TOTAL_CELLS);
+            const newPos = Math.min(startPos + steps, TOTAL_CELLS);
 
-            // Animação de movimento casa por casa
+            // Animação casa por casa
             for (let pos = startPos + 1; pos <= newPos; pos++) {
                 player.position = pos;
-                renderPlayerTokens();
+                renderTokens();
                 highlightCell(pos);
-                await delay(300);
+                await delay(250);
             }
 
-            // Verificar vitória
-            if (newPos >= TOTAL_CELLS) {
-                player.position = TOTAL_CELLS;
-                renderPlayerTokens();
+            // Vitória?
+            if (player.position >= TOTAL_CELLS) {
                 showVictory();
                 return;
             }
 
-            // Verificar casa especial
+            // Casa especial?
             const special = SPECIAL_CELLS[newPos];
-            if (special && special.effect !== undefined) {
-                await delay(300);
+            if (special && special.type !== 'start' && special.type !== 'finish') {
+                await delay(200);
                 handleSpecialCell(special, newPos);
             } else {
                 finishTurn();
             }
         }
 
-        function highlightCell(cellNum) {
-            const cell = document.querySelector(`[data-cell="${cellNum}"]`);
+        function highlightCell(num) {
+            const cell = document.querySelector(`[data-cell="${num}"]`);
             if (cell) {
                 cell.classList.add('highlight');
-                setTimeout(() => cell.classList.remove('highlight'), 500);
+                setTimeout(() => cell.classList.remove('highlight'), 400);
             }
         }
 
         // ===== CASAS ESPECIAIS =====
         function handleSpecialCell(special, cellNum) {
-            let eventData = {
-                icon: special.icon,
-                title: special.title,
-                description: special.description,
-                effect: special.effect,
-                type: 'neutral'
-            };
+            const current = gameState.currentPlayer;
 
-            // Determinar tipo do efeito
-            if (special.type === 'mystery') {
-                const mystery = MYSTERY_EFFECTS[Math.floor(Math.random() * MYSTERY_EFFECTS.length)];
-                eventData = {
-                    icon: mystery.icon,
-                    title: mystery.title,
-                    description: mystery.description,
-                    effect: mystery.effect,
-                    type: mystery.type
-                };
-            } else if (special.type === 'advance') {
-                eventData.type = 'positive';
-            } else if (special.type === 'back') {
-                eventData.type = 'negative';
-            } else if (special.type === 'bonus') {
-                eventData.type = 'positive';
-            } else if (special.type === 'skip') {
-                eventData.type = 'negative';
-            } else if (special.type === 'teleport') {
-                eventData.type = 'neutral';
+            switch (special.type) {
+                case 'advance':
+                    showEvent({
+                        icon: special.icon,
+                        title: special.title,
+                        description: special.desc,
+                        effectText: `+${special.effect} casas!`,
+                        type: 'positive'
+                    }, () => applyMovement(special.effect));
+                    break;
+
+                case 'back':
+                    showEvent({
+                        icon: special.icon,
+                        title: special.title,
+                        description: special.desc,
+                        effectText: `${special.effect} casas!`,
+                        type: 'negative'
+                    }, () => applyMovement(special.effect));
+                    break;
+
+                case 'attack':
+                    showPlayerSelect(
+                        special.icon,
+                        special.title,
+                        special.desc,
+                        (targetIndex) => executeAttack(targetIndex, special.attackEffect)
+                    );
+                    break;
+
+                case 'swap':
+                    showPlayerSelect(
+                        special.icon,
+                        special.title,
+                        special.desc,
+                        (targetIndex) => executeSwap(targetIndex)
+                    );
+                    break;
+
+                case 'duel':
+                    showPlayerSelect(
+                        '⚔️',
+                        special.title,
+                        special.desc,
+                        (targetIndex) => showDuel(targetIndex)
+                    );
+                    break;
+
+                case 'shield':
+                    gameState.shields[current] = true;
+                    showEvent({
+                        icon: special.icon,
+                        title: special.title,
+                        description: special.desc,
+                        effectText: 'Protegido!',
+                        type: 'positive'
+                    }, () => finishTurn());
+                    break;
+
+                case 'trap':
+                    gameState.skipNextTurn[current] = true;
+                    showEvent({
+                        icon: special.icon,
+                        title: special.title,
+                        description: special.desc,
+                        effectText: 'Perde a vez!',
+                        type: 'negative'
+                    }, () => finishTurn());
+                    break;
+
+                case 'bonus':
+                    showEvent({
+                        icon: special.icon,
+                        title: special.title,
+                        description: special.desc,
+                        effectText: 'Jogue de novo!',
+                        type: 'positive'
+                    }, () => {
+                        gameState.isRolling = false;
+                        $('rollBtn').disabled = false;
+                        updateUI();
+                    });
+                    break;
+
+                case 'random':
+                    const random = RANDOM_EFFECTS[Math.floor(Math.random() * RANDOM_EFFECTS.length)];
+                    handleRandomEffect(random, special);
+                    break;
+
+                default:
+                    finishTurn();
             }
-
-            showEvent(eventData, () => applyEffect(eventData.effect));
         }
 
-        async function applyEffect(effect) {
+        function handleRandomEffect(random, special) {
+            const current = gameState.currentPlayer;
+
+            if (random.effect === 'bonus') {
+                showEvent({
+                    icon: random.icon,
+                    title: special.title,
+                    description: random.text,
+                    effectText: 'Jogue de novo!',
+                    type: 'positive'
+                }, () => {
+                    gameState.isRolling = false;
+                    $('rollBtn').disabled = false;
+                    updateUI();
+                });
+            } else if (random.effect === 'skip') {
+                gameState.skipNextTurn[current] = true;
+                showEvent({
+                    icon: random.icon,
+                    title: special.title,
+                    description: random.text,
+                    effectText: 'Perde a vez!',
+                    type: 'negative'
+                }, () => finishTurn());
+            } else if (random.effect === 'shield') {
+                gameState.shields[current] = true;
+                showEvent({
+                    icon: random.icon,
+                    title: special.title,
+                    description: random.text,
+                    effectText: 'Protegido!',
+                    type: 'positive'
+                }, () => finishTurn());
+            } else if (random.effect === 'everyone-back') {
+                showEvent({
+                    icon: random.icon,
+                    title: special.title,
+                    description: random.text,
+                    effectText: 'Todos -2!',
+                    type: 'positive'
+                }, async () => {
+                    for (let i = 0; i < gameState.players.length; i++) {
+                        if (i !== current && !gameState.shields[i]) {
+                            gameState.players[i].position = Math.max(1, gameState.players[i].position - 2);
+                        }
+                    }
+                    renderTokens();
+                    await delay(500);
+                    finishTurn();
+                });
+            } else {
+                showEvent({
+                    icon: random.icon,
+                    title: special.title,
+                    description: random.text,
+                    effectText: random.effect > 0 ? `+${random.effect}!` : random.effect < 0 ? `${random.effect}!` : 'Nada!',
+                    type: random.type
+                }, () => applyMovement(random.effect));
+            }
+        }
+
+        async function applyMovement(amount) {
+            if (amount === 0) {
+                finishTurn();
+                return;
+            }
+
             const player = gameState.players[gameState.currentPlayer];
+            const newPos = Math.max(1, Math.min(player.position + amount, TOTAL_CELLS));
+            const direction = amount > 0 ? 1 : -1;
+            const steps = Math.abs(amount);
 
-            if (effect === 'skip') {
-                gameState.skipNextTurn[gameState.currentPlayer] = true;
-                finishTurn();
-            } else if (effect === 'extra') {
-                // Joga novamente
-                gameState.isRolling = false;
-                rollBtn.disabled = false;
-                updatePlayersBar();
-                updateCurrentPlayerDisplay();
-            } else if (typeof effect === 'number') {
-                if (effect > 6) {
-                    // Teletransporte
-                    player.position = effect;
-                    renderPlayerTokens();
-                    highlightCell(effect);
-                } else {
-                    // Avançar ou voltar
-                    const newPos = Math.max(1, Math.min(player.position + effect, TOTAL_CELLS));
+            for (let i = 0; i < steps; i++) {
+                const nextPos = player.position + direction;
+                if (nextPos < 1 || nextPos > TOTAL_CELLS) break;
+                player.position = nextPos;
+                renderTokens();
+                highlightCell(player.position);
+                await delay(250);
+            }
 
-                    // Animar movimento
-                    const direction = effect > 0 ? 1 : -1;
-                    const steps = Math.abs(effect);
-
-                    for (let i = 0; i < steps; i++) {
-                        player.position = Math.max(1, Math.min(player.position + direction, TOTAL_CELLS));
-                        renderPlayerTokens();
-                        highlightCell(player.position);
-                        await delay(300);
-                    }
-
-                    // Verificar vitória após movimento extra
-                    if (player.position >= TOTAL_CELLS) {
-                        showVictory();
-                        return;
-                    }
-                }
-                finishTurn();
+            if (player.position >= TOTAL_CELLS) {
+                showVictory();
             } else {
                 finishTurn();
             }
         }
 
-        // ===== PRÓXIMO JOGADOR =====
-        function finishTurn() {
-            nextPlayer();
-            gameState.isRolling = false;
-            rollBtn.disabled = false;
-            updatePlayersBar();
-            updateCurrentPlayerDisplay();
+        // ===== SELEÇÃO DE JOGADOR =====
+        function showPlayerSelect(icon, title, desc, callback) {
+            $('selectIcon').textContent = icon;
+            $('selectTitle').textContent = title;
+            $('selectDescription').textContent = desc;
+
+            const grid = $('playerSelectGrid');
+            grid.innerHTML = '';
+
+            gameState.players.forEach((p, i) => {
+                if (i !== gameState.currentPlayer) {
+                    const btn = document.createElement('button');
+                    btn.className = 'player-select-btn';
+                    btn.innerHTML = `
+                        <div class="avatar" style="background: ${p.color}">${p.avatar}</div>
+                        <span class="name">${p.name}</span>
+                        ${gameState.shields[i] ? '<span style="font-size:0.7rem">🛡️</span>' : ''}
+                    `;
+                    btn.onclick = () => {
+                        $('selectPlayerModal').style.display = 'none';
+                        callback(i);
+                    };
+                    grid.appendChild(btn);
+                }
+            });
+
+            $('selectPlayerModal').style.display = 'flex';
         }
 
-        function nextPlayer() {
-            gameState.currentPlayer = (gameState.currentPlayer + 1) % gameState.numPlayers;
-            updatePlayersBar();
-            updateCurrentPlayerDisplay();
+        // ===== ATAQUE =====
+        async function executeAttack(targetIndex, effect) {
+            const attacker = gameState.players[gameState.currentPlayer];
+            const target = gameState.players[targetIndex];
+
+            if (gameState.shields[targetIndex]) {
+                gameState.shields[targetIndex] = false;
+                showEvent({
+                    icon: '🛡️',
+                    title: 'Bloqueado!',
+                    description: `${target.name} estava protegido pelo escudo!`,
+                    effectText: 'Escudo quebrou!',
+                    type: 'neutral'
+                }, () => finishTurn());
+            } else {
+                target.position = Math.max(1, target.position + effect);
+                renderTokens();
+                showEvent({
+                    icon: '💥',
+                    title: 'Acertou!',
+                    description: `${target.name} foi atingido!`,
+                    effectText: `${effect} casas!`,
+                    type: 'positive'
+                }, () => finishTurn());
+            }
+        }
+
+        // ===== TROCA =====
+        async function executeSwap(targetIndex) {
+            const current = gameState.players[gameState.currentPlayer];
+            const target = gameState.players[targetIndex];
+
+            if (gameState.shields[targetIndex]) {
+                gameState.shields[targetIndex] = false;
+                showEvent({
+                    icon: '🛡️',
+                    title: 'Bloqueado!',
+                    description: `${target.name} estava protegido!`,
+                    effectText: 'Sem troca!',
+                    type: 'neutral'
+                }, () => finishTurn());
+            } else {
+                const tempPos = current.position;
+                current.position = target.position;
+                target.position = tempPos;
+                renderTokens();
+
+                showEvent({
+                    icon: '🔄',
+                    title: 'Trocou!',
+                    description: `${current.name} e ${target.name} trocaram de lugar!`,
+                    effectText: 'Surpresa!',
+                    type: current.position > tempPos ? 'positive' : 'negative'
+                }, () => finishTurn());
+            }
+        }
+
+        // ===== DUELO =====
+        let duelState = { opponent: null, results: null };
+
+        function showDuel(opponentIndex) {
+            duelState.opponent = opponentIndex;
+            duelState.results = null;
+
+            const current = gameState.players[gameState.currentPlayer];
+            const opponent = gameState.players[opponentIndex];
+
+            $('duelContainer').innerHTML = `
+                <div class="duel-player">
+                    <div class="duel-avatar" style="background: ${current.color}">${current.avatar}</div>
+                    <div class="duel-dice" id="duelDice1">🎲</div>
+                    <span style="font-size: 0.8rem">${current.name}</span>
+                </div>
+                <div class="duel-vs">VS</div>
+                <div class="duel-player">
+                    <div class="duel-avatar" style="background: ${opponent.color}">${opponent.avatar}</div>
+                    <div class="duel-dice" id="duelDice2">🎲</div>
+                    <span style="font-size: 0.8rem">${opponent.name}</span>
+                </div>
+            `;
+
+            $('duelResult').innerHTML = '';
+            $('duelRollBtn').style.display = 'block';
+            $('duelCloseBtn').style.display = 'none';
+            $('duelModal').style.display = 'flex';
+        }
+
+        async function executeDuel() {
+            $('duelRollBtn').style.display = 'none';
+
+            // Animação dos dados
+            const dice1 = $('duelDice1');
+            const dice2 = $('duelDice2');
+
+            for (let i = 0; i < 10; i++) {
+                dice1.textContent = DICE_FACES[Math.floor(Math.random() * 6)];
+                dice2.textContent = DICE_FACES[Math.floor(Math.random() * 6)];
+                await delay(100);
+            }
+
+            const result1 = Math.floor(Math.random() * 6) + 1;
+            const result2 = Math.floor(Math.random() * 6) + 1;
+
+            dice1.textContent = DICE_FACES[result1 - 1];
+            dice2.textContent = DICE_FACES[result2 - 1];
+
+            const current = gameState.players[gameState.currentPlayer];
+            const opponent = gameState.players[duelState.opponent];
+
+            await delay(500);
+
+            let resultText = '';
+            if (result1 > result2) {
+                resultText = `<span style="color: #55efc4">${current.name} venceu!</span><br>${opponent.name} volta 3 casas!`;
+                if (!gameState.shields[duelState.opponent]) {
+                    opponent.position = Math.max(1, opponent.position - 3);
+                } else {
+                    gameState.shields[duelState.opponent] = false;
+                    resultText += '<br>🛡️ Escudo absorveu!';
+                }
+            } else if (result2 > result1) {
+                resultText = `<span style="color: #ff7675">${opponent.name} venceu!</span><br>${current.name} volta 3 casas!`;
+                if (!gameState.shields[gameState.currentPlayer]) {
+                    current.position = Math.max(1, current.position - 3);
+                } else {
+                    gameState.shields[gameState.currentPlayer] = false;
+                    resultText += '<br>🛡️ Escudo absorveu!';
+                }
+            } else {
+                resultText = `<span style="color: #fdcb6e">Empate!</span><br>Ninguém perde!`;
+            }
+
+            $('duelResult').innerHTML = resultText;
+            $('duelCloseBtn').style.display = 'block';
+            renderTokens();
+        }
+
+        function closeDuelModal() {
+            $('duelModal').style.display = 'none';
+            finishTurn();
         }
 
         // ===== MODAIS =====
-        function showEvent(data, callback) {
-            document.getElementById('eventIcon').textContent = data.icon;
-            document.getElementById('eventTitle').textContent = data.title;
-            document.getElementById('eventDescription').textContent = data.description;
+        function showEvent(data, callback, infoOnly = false) {
+            $('eventIcon').textContent = data.icon;
+            $('eventTitle').textContent = data.title;
+            $('eventDescription').textContent = data.description;
+            $('eventEffect').textContent = data.effectText;
+            $('eventEffect').className = `modal-effect effect-${data.type}`;
 
-            const effectEl = document.getElementById('eventEffect');
-            if (data.effect === 'skip') {
-                effectEl.textContent = '⏭️ Perde a próxima vez';
-                effectEl.className = 'event-effect effect-negative';
-            } else if (data.effect === 'extra') {
-                effectEl.textContent = '🎲 Jogue novamente!';
-                effectEl.className = 'event-effect effect-positive';
-            } else if (typeof data.effect === 'number') {
-                if (data.effect > 6) {
-                    effectEl.textContent = `🌀 Vai para casa ${data.effect}`;
-                    effectEl.className = 'event-effect effect-neutral';
-                } else if (data.effect > 0) {
-                    effectEl.textContent = `↗️ +${data.effect} casas`;
-                    effectEl.className = 'event-effect effect-positive';
-                } else if (data.effect < 0) {
-                    effectEl.textContent = `↙️ ${data.effect} casas`;
-                    effectEl.className = 'event-effect effect-negative';
-                } else {
-                    effectEl.textContent = '😌 Nada acontece';
-                    effectEl.className = 'event-effect effect-neutral';
-                }
-            }
-
-            eventModal.style.display = 'flex';
-            eventModal.onclick = null;
-            document.getElementById('eventCloseBtn').onclick = () => {
-                eventModal.style.display = 'none';
+            $('eventCloseBtn').onclick = () => {
+                $('eventModal').style.display = 'none';
                 if (callback) callback();
             };
+
+            $('eventModal').style.display = 'flex';
         }
 
         function closeEventModal() {
-            eventModal.style.display = 'none';
+            $('eventModal').style.display = 'none';
         }
 
         function showVictory() {
             gameState.gameOver = true;
             const winner = gameState.players[gameState.currentPlayer];
-
-            document.getElementById('winnerName').innerHTML = `
-                <span style="color: ${winner.color}">${winner.avatar} ${winner.name}</span>
-            `;
-
-            // Marcar jogador como vencedor
-            document.getElementById(`playerCard${gameState.currentPlayer}`).classList.add('winner');
-
-            victoryModal.style.display = 'flex';
+            $('winnerName').innerHTML = `<span style="color: ${winner.color}">${winner.avatar} ${winner.name}</span>`;
+            $('victoryModal').style.display = 'flex';
             createConfetti();
         }
 
         function createConfetti() {
-            const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ff9ff3'];
-
+            const colors = ['#fdcb6e', '#ff7675', '#74b9ff', '#55efc4', '#a29bfe', '#fd79a8'];
             for (let i = 0; i < 50; i++) {
                 setTimeout(() => {
                     const confetti = document.createElement('div');
@@ -1582,52 +1732,50 @@
                     confetti.style.left = Math.random() * 100 + 'vw';
                     confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
                     confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
-                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
                     document.body.appendChild(confetti);
-
                     setTimeout(() => confetti.remove(), 4000);
                 }, i * 50);
             }
         }
 
-        // ===== REINICIAR / MENU =====
-        function restartGame() {
-            victoryModal.style.display = 'none';
+        // ===== CONTROLE DE TURNO =====
+        function finishTurn() {
+            nextTurn();
+            gameState.isRolling = false;
+            $('rollBtn').disabled = false;
+            updateUI();
+        }
 
-            // Resetar posições
+        function nextTurn() {
+            gameState.currentPlayer = (gameState.currentPlayer + 1) % gameState.numPlayers;
+        }
+
+        function restartGame() {
+            $('victoryModal').style.display = 'none';
             gameState.players.forEach(p => p.position = 1);
             gameState.currentPlayer = 0;
             gameState.skipNextTurn = new Array(gameState.numPlayers).fill(false);
+            gameState.shields = new Array(gameState.numPlayers).fill(false);
             gameState.gameOver = false;
             gameState.isRolling = false;
-
-            rollBtn.disabled = false;
-            dice.textContent = '🎲';
-
-            updatePlayersBar();
-            updateCurrentPlayerDisplay();
-            renderPlayerTokens();
+            $('rollBtn').disabled = false;
+            $('dice').textContent = '🎲';
+            updateUI();
         }
 
         function backToMenu() {
-            victoryModal.style.display = 'none';
-            eventModal.style.display = 'none';
-            gameScreen.style.display = 'none';
-            startScreen.style.display = 'flex';
-
-            // Resetar estado
+            $('victoryModal').style.display = 'none';
+            $('eventModal').style.display = 'none';
+            $('gameScreen').style.display = 'none';
+            $('startScreen').style.display = 'flex';
             gameState.isRolling = false;
             gameState.gameOver = false;
-            dice.textContent = '🎲';
-            rollBtn.disabled = false;
         }
 
-        // ===== UTILITÁRIOS =====
         function delay(ms) {
             return new Promise(resolve => setTimeout(resolve, ms));
         }
 
-        // Iniciar quando a página carregar
         init();
     </script>
 </body>
