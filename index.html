@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🌲 Aventura na Floresta Encantada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #2d5a27;
+            --primary-light: #4a8c3f;
+            --secondary: #8b4513;
+            --gold: #ffd700;
+            --magic: #9b59b6;
+            --danger: #e74c3c;
+            --water: #3498db;
+            --grass: #27ae60;
+            --bg-gradient: linear-gradient(135deg, #1a472a 0%, #2d5a27 50%, #1a472a 100%);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* ===== TELA INICIAL ===== */
+        .start-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+        }
+
+        .game-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 700;
+            text-shadow: 3px 3px 0 #1a472a, 5px 5px 10px rgba(0,0,0,0.3);
+            color: var(--gold);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .game-subtitle {
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            color: #a8e6a3;
+            font-weight: 600;
+        }
+
+        .forest-icon {
+            font-size: clamp(4rem, 15vw, 6rem);
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .setup-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 30px 25px;
+            width: 100%;
+            max-width: 380px;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .setup-section {
+            margin-bottom: 25px;
+        }
+
+        .setup-label {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .player-selector {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .player-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            border: 3px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .player-btn:hover, .player-btn.selected {
+            background: var(--gold);
+            color: #1a472a;
+            border-color: var(--gold);
+            transform: scale(1.1);
+        }
+
+        .player-names {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .player-input-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .player-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .player-input {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .player-input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .player-input:focus {
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 18px;
+            border-radius: 16px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold) 0%, #ffb347 100%);
+            color: #1a472a;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255,215,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.5);
+        }
+
+        .start-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ===== TELA DO JOGO ===== */
+        .game-screen {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+            padding: 10px;
+            padding-bottom: 200px;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 16px;
+            margin-bottom: 10px;
+        }
+
+        .header-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .menu-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* ===== TABULEIRO ===== */
+        .board-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-y: auto;
+            padding: 10px 0;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            background: rgba(139,69,19,0.3);
+            border-radius: 20px;
+            border: 3px solid rgba(139,69,19,0.5);
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            min-height: 50px;
+        }
+
+        .cell-number {
+            position: absolute;
+            top: 2px;
+            left: 5px;
+            font-size: 0.6rem;
+            opacity: 0.8;
+            font-weight: 600;
+        }
+
+        .cell-icon {
+            font-size: 1.2rem;
+            margin-bottom: 2px;
+        }
+
+        .cell-mini-text {
+            font-size: 0.5rem;
+            text-align: center;
+            line-height: 1.1;
+            max-width: 90%;
+            opacity: 0.9;
+        }
+
+        /* Tipos de casas */
+        .cell-normal {
+            background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
+            color: #1a472a;
+        }
+
+        .cell-start {
+            background: linear-gradient(135deg, var(--gold) 0%, #ffb347 100%);
+            color: #1a472a;
+            border-color: #fff;
+        }
+
+        .cell-finish {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+            color: #fff;
+            border-color: var(--gold);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.5); }
+            50% { box-shadow: 0 0 0 8px rgba(255,215,0,0); }
+        }
+
+        .cell-advance {
+            background: linear-gradient(135deg, #64b5f6 0%, #42a5f5 100%);
+            color: #fff;
+        }
+
+        .cell-back {
+            background: linear-gradient(135deg, #ef5350 0%, #e53935 100%);
+            color: #fff;
+        }
+
+        .cell-skip {
+            background: linear-gradient(135deg, #ffb74d 0%, #ffa726 100%);
+            color: #1a472a;
+        }
+
+        .cell-bonus {
+            background: linear-gradient(135deg, #ba68c8 0%, #ab47bc 100%);
+            color: #fff;
+        }
+
+        .cell-trap {
+            background: linear-gradient(135deg, #8d6e63 0%, #795548 100%);
+            color: #fff;
+        }
+
+        .cell-teleport {
+            background: linear-gradient(135deg, #4dd0e1 0%, #26c6da 100%);
+            color: #1a472a;
+        }
+
+        .cell-mystery {
+            background: linear-gradient(135deg, #7e57c2 0%, #673ab7 100%);
+            color: #fff;
+        }
+
+        .cell:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        /* Jogadores no tabuleiro */
+        .players-on-cell {
+            position: absolute;
+            bottom: 2px;
+            display: flex;
+            gap: 2px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 100%;
+        }
+
+        .player-token {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: all 0.5s ease;
+        }
+
+        .player-token.moving {
+            animation: tokenBounce 0.5s ease;
+        }
+
+        @keyframes tokenBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3) translateY(-5px); }
+        }
+
+        /* ===== PAINEL INFERIOR ===== */
+        .bottom-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(26,71,42,0.98) 0%, rgba(26,71,42,0.95) 100%);
+            border-top-left-radius: 28px;
+            border-top-right-radius: 28px;
+            padding: 15px 20px 25px;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .current-player-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .current-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .current-details {
+            text-align: left;
+        }
+
+        .current-name {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .current-position {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .dice-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dice-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .dice {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #ffffff 0%, #f0f0f0 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #1a472a;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .dice:hover:not(.rolling) {
+            transform: scale(1.05);
+        }
+
+        .dice.rolling {
+            animation: diceRoll 0.1s infinite;
+        }
+
+        @keyframes diceRoll {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(10deg) scale(1.05); }
+            50% { transform: rotate(0deg) scale(1); }
+            75% { transform: rotate(-10deg) scale(1.05); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        .roll-btn {
+            padding: 14px 40px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold) 0%, #ffb347 100%);
+            color: #1a472a;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255,215,0,0.4);
+        }
+
+        .roll-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,215,0,0.5);
+        }
+
+        .roll-btn:disabled {
+            background: #666;
+            color: #999;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .roll-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        /* ===== PLACAR DOS JOGADORES ===== */
+        .players-bar {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 8px 0;
+            margin-bottom: 5px;
+            scrollbar-width: none;
+        }
+
+        .players-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .player-card {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .player-card.active {
+            border-color: var(--gold);
+            background: rgba(255,215,0,0.2);
+        }
+
+        .player-card.winner {
+            background: linear-gradient(135deg, rgba(255,215,0,0.3) 0%, rgba(255,179,71,0.3) 100%);
+            border-color: var(--gold);
+        }
+
+        .card-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .card-info {
+            text-align: left;
+        }
+
+        .card-name {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .card-pos {
+            font-size: 0.7rem;
+            opacity: 0.7;
+        }
+
+        /* ===== MODAL DE EVENTO ===== */
+        .event-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, #2d5a27 0%, #1a472a 100%);
+            border-radius: 24px;
+            padding: 30px 25px;
+            max-width: 340px;
+            width: 100%;
+            text-align: center;
+            border: 3px solid rgba(255,215,0,0.5);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: modalPop 0.4s ease;
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .event-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .event-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .event-description {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            color: #a8e6a3;
+        }
+
+        .event-effect {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 10px 20px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .effect-positive {
+            background: rgba(39,174,96,0.3);
+            color: #2ecc71;
+        }
+
+        .effect-negative {
+            background: rgba(231,76,60,0.3);
+            color: #e74c3c;
+        }
+
+        .effect-neutral {
+            background: rgba(241,196,15,0.3);
+            color: #f1c40f;
+        }
+
+        .event-close-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold) 0%, #ffb347 100%);
+            color: #1a472a;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .event-close-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* ===== MODAL DE VITÓRIA ===== */
+        .victory-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .victory-card {
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a27 50%, #1a472a 100%);
+            border-radius: 28px;
+            padding: 40px 30px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 60px rgba(255,215,0,0.5);
+            animation: victoryPop 0.6s ease;
+        }
+
+        @keyframes victoryPop {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .victory-crown {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: crownBounce 1s ease infinite;
+        }
+
+        @keyframes crownBounce {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .victory-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .winner-name {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .victory-btn {
+            padding: 16px 35px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold) 0%, #ffb347 100%);
+            color: #1a472a;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .victory-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== CONFETES ===== */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 1002;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        /* ===== ANIMAÇÃO DE MOVIMENTO ===== */
+        .cell.highlight {
+            animation: cellHighlight 0.5s ease;
+        }
+
+        @keyframes cellHighlight {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); box-shadow: 0 0 20px rgba(255,215,0,0.8); }
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 380px) {
+            .board {
+                gap: 4px;
+                padding: 10px;
+            }
+
+            .cell {
+                min-height: 45px;
+                border-radius: 10px;
+            }
+
+            .cell-icon {
+                font-size: 1rem;
+            }
+
+            .cell-mini-text {
+                display: none;
+            }
+
+            .dice {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .bottom-panel {
+                padding: 12px 15px 20px;
+            }
+        }
+
+        @media (min-width: 500px) {
+            .board {
+                max-width: 450px;
+            }
+
+            .cell {
+                min-height: 60px;
+            }
+        }
+
+        /* Scrollbar bonita */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+        }
+
+        /* Tooltip para casas */
+        .cell-tooltip {
+            display: none;
+            position: fixed;
+            background: rgba(0,0,0,0.9);
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            z-index: 100;
+            max-width: 200px;
+            text-align: center;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- TELA INICIAL -->
+    <div class="start-screen" id="startScreen">
+        <div class="logo-container">
+            <div class="forest-icon">🏰</div>
+            <h1 class="game-title">Aventura na Floresta Encantada</h1>
+            <p class="game-subtitle">Um jogo de tabuleiro mágico!</p>
+        </div>
+
+        <div class="setup-card">
+            <div class="setup-section">
+                <div class="setup-label">👥 Quantos aventureiros?</div>
+                <div class="player-selector">
+                    <button class="player-btn" data-players="2">2</button>
+                    <button class="player-btn" data-players="3">3</button>
+                    <button class="player-btn selected" data-players="4">4</button>
+                </div>
+            </div>
+
+            <div class="setup-section">
+                <div class="setup-label">✨ Nomes dos heróis</div>
+                <div class="player-names" id="playerNames">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
+            <button class="start-btn" id="startBtn">
+                <span>Iniciar Aventura</span>
+                <span>⚔️</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- TELA DO JOGO -->
+    <div class="game-screen" id="gameScreen">
+        <div class="game-header">
+            <span class="header-title">🌲 Floresta Encantada</span>
+            <button class="menu-btn" id="menuBtn">🏠</button>
+        </div>
+
+        <div class="board-container">
+            <div class="board" id="board">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+
+        <div class="bottom-panel">
+            <div class="players-bar" id="playersBar">
+                <!-- Preenchido via JS -->
+            </div>
+
+            <div class="current-player-info" id="currentPlayerInfo">
+                <!-- Preenchido via JS -->
+            </div>
+
+            <div class="dice-area">
+                <div class="dice-container">
+                    <div class="dice" id="dice">🎲</div>
+                </div>
+                <button class="roll-btn" id="rollBtn">Jogar Dado! 🎯</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE EVENTO -->
+    <div class="event-modal" id="eventModal">
+        <div class="event-card">
+            <div class="event-icon" id="eventIcon">🌟</div>
+            <h2 class="event-title" id="eventTitle">Evento!</h2>
+            <p class="event-description" id="eventDescription">Descrição do evento</p>
+            <div class="event-effect" id="eventEffect">+3 casas</div>
+            <button class="event-close-btn" id="eventCloseBtn">Continuar ➜</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE VITÓRIA -->
+    <div class="victory-modal" id="victoryModal">
+        <div class="victory-card">
+            <div class="victory-crown">👑</div>
+            <h2 class="victory-title">VITÓRIA!</h2>
+            <p class="winner-name" id="winnerName">Jogador</p>
+            <p style="margin-bottom: 20px; color: #a8e6a3;">completou a aventura!</p>
+            <button class="victory-btn" id="playAgainBtn">Jogar Novamente 🔄</button>
+            <button class="victory-btn" id="backToMenuBtn">Menu 🏠</button>
+        </div>
+    </div>
+
+    <div class="cell-tooltip" id="cellTooltip"></div>
+
+    <script>
+        // ===== CONFIGURAÇÃO DO JOGO =====
+        const PLAYER_AVATARS = ['🦊', '🐸', '🦉', '🐰'];
+        const PLAYER_COLORS = ['#e74c3c', '#3498db', '#9b59b6', '#27ae60'];
+        const PLAYER_DEFAULT_NAMES = ['Raposa', 'Sapo', 'Coruja', 'Coelho'];
+        const TOTAL_CELLS = 36;
+        const DICE_FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+
+        // Definição das casas especiais com tema de floresta
+        const SPECIAL_CELLS = {
+            1: { type: 'start', icon: '🏁', title: 'Início', text: 'Partida' },
+            36: { type: 'finish', icon: '🏰', title: 'Castelo', text: 'Chegada!' },
+
+            // Casas de AVANÇO (positivas)
+            5: {
+                type: 'advance',
+                icon: '🦋',
+                title: 'Borboleta Mágica',
+                text: '+3',
+                effect: 3,
+                description: 'Uma borboleta encantada te carrega pelo vento da floresta!'
+            },
+            12: {
+                type: 'advance',
+                icon: '🌈',
+                title: 'Arco-Íris',
+                text: '+4',
+                effect: 4,
+                description: 'Você encontrou um arco-íris e deslizou até o outro lado!'
+            },
+            20: {
+                type: 'advance',
+                icon: '🦅',
+                title: 'Águia Amiga',
+                text: '+5',
+                effect: 5,
+                description: 'Uma águia majestosa te leva em suas costas!'
+            },
+            28: {
+                type: 'advance',
+                icon: '✨',
+                title: 'Pó de Fada',
+                text: '+3',
+                effect: 3,
+                description: 'Fadas espalharam pó mágico em você!'
+            },
+
+            // Casas de RETORNO (negativas)
+            8: {
+                type: 'back',
+                icon: '🕸️',
+                title: 'Teia de Aranha',
+                text: '-2',
+                effect: -2,
+                description: 'Você ficou preso em uma teia gigante!'
+            },
+            15: {
+                type: 'back',
+                icon: '🐺',
+                title: 'Lobo Assustador',
+                text: '-3',
+                effect: -3,
+                description: 'Um lobo apareceu e você correu de volta!'
+            },
+            24: {
+                type: 'back',
+                icon: '🌪️',
+                title: 'Ventania',
+                text: '-4',
+                effect: -4,
+                description: 'Um vento forte te empurrou para trás!'
+            },
+            32: {
+                type: 'back',
+                icon: '👻',
+                title: 'Fantasma',
+                text: '-3',
+                effect: -3,
+                description: 'Um fantasma travesso pregou uma peça em você!'
+            },
+
+            // Casas de PULAR VEZ
+            10: {
+                type: 'skip',
+                icon: '😴',
+                title: 'Cogumelo Sonífero',
+                text: 'Pula vez',
+                effect: 'skip',
+                description: 'Você comeu um cogumelo e dormiu! Perde a próxima jogada.'
+            },
+            22: {
+                type: 'skip',
+                icon: '🐌',
+                title: 'Lesma Preguiçosa',
+                text: 'Pula vez',
+                effect: 'skip',
+                description: 'Uma lesma mágica te deixou super lento!'
+            },
+
+            // Casas BÔNUS (joga de novo)
+            7: {
+                type: 'bonus',
+                icon: '⭐',
+                title: 'Estrela Cadente',
+                text: 'Joga +1',
+                effect: 'extra',
+                description: 'Você fez um pedido para uma estrela! Jogue novamente!'
+            },
+            18: {
+                type: 'bonus',
+                icon: '🍀',
+                title: 'Trevo de 4 Folhas',
+                text: 'Joga +1',
+                effect: 'extra',
+                description: 'Que sorte! Você encontrou um trevo mágico! Jogue novamente!'
+            },
+            30: {
+                type: 'bonus',
+                icon: '🎁',
+                title: 'Baú do Tesouro',
+                text: 'Joga +1',
+                effect: 'extra',
+                description: 'Um baú cheio de magia! Você ganha mais uma jogada!'
+            },
+
+            // Casas de TELETRANSPORTE
+            6: {
+                type: 'teleport',
+                icon: '🌀',
+                title: 'Portal Mágico',
+                text: '→ 14',
+                effect: 14,
+                description: 'Um portal te transportou para outra parte da floresta!'
+            },
+            26: {
+                type: 'teleport',
+                icon: '🚪',
+                title: 'Porta Secreta',
+                text: '→ 19',
+                effect: 19,
+                description: 'Ops! Uma porta secreta te levou de volta!'
+            },
+
+            // Casas MISTÉRIO (efeito aleatório)
+            4: {
+                type: 'mystery',
+                icon: '❓',
+                title: 'Cogumelo Misterioso',
+                text: '???',
+                effect: 'mystery',
+                description: 'O que será que vai acontecer?'
+            },
+            16: {
+                type: 'mystery',
+                icon: '🔮',
+                title: 'Bola de Cristal',
+                text: '???',
+                effect: 'mystery',
+                description: 'O destino é imprevisível...'
+            },
+            34: {
+                type: 'mystery',
+                icon: '🎭',
+                title: 'Máscara Encantada',
+                text: '???',
+                effect: 'mystery',
+                description: 'Uma surpresa te aguarda!'
+            }
+        };
+
+        // Efeitos possíveis para casas mistério
+        const MYSTERY_EFFECTS = [
+            { effect: 3, icon: '🎉', title: 'Sorte!', description: 'Os espíritos da floresta te abençoaram!', type: 'positive' },
+            { effect: -2, icon: '💨', title: 'Ops!', description: 'Uma rajada de vento te empurrou!', type: 'negative' },
+            { effect: 'extra', icon: '🌟', title: 'Bônus!', description: 'Você ganhou uma jogada extra!', type: 'positive' },
+            { effect: 'skip', icon: '🌙', title: 'Soneca', description: 'Você tirou um cochilo. Perde a vez!', type: 'negative' },
+            { effect: 0, icon: '😌', title: 'Nada aconteceu', description: 'Os espíritos te deixaram em paz.', type: 'neutral' },
+            { effect: 5, icon: '🚀', title: 'Super Sorte!', description: 'Magia poderosa te impulsionou!', type: 'positive' },
+        ];
+
+        // ===== ESTADO DO JOGO =====
+        let gameState = {
+            numPlayers: 4,
+            players: [],
+            currentPlayer: 0,
+            isRolling: false,
+            skipNextTurn: [],
+            gameOver: false
+        };
+
+        // ===== ELEMENTOS DOM =====
+        const startScreen = document.getElementById('startScreen');
+        const gameScreen = document.getElementById('gameScreen');
+        const playerNamesDiv = document.getElementById('playerNames');
+        const board = document.getElementById('board');
+        const playersBar = document.getElementById('playersBar');
+        const currentPlayerInfo = document.getElementById('currentPlayerInfo');
+        const dice = document.getElementById('dice');
+        const rollBtn = document.getElementById('rollBtn');
+        const eventModal = document.getElementById('eventModal');
+        const victoryModal = document.getElementById('victoryModal');
+
+        // ===== INICIALIZAÇÃO =====
+        function init() {
+            setupPlayerSelector();
+            updatePlayerInputs();
+            setupEventListeners();
+        }
+
+        function setupPlayerSelector() {
+            document.querySelectorAll('.player-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.player-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    gameState.numPlayers = parseInt(btn.dataset.players);
+                    updatePlayerInputs();
+                });
+            });
+        }
+
+        function updatePlayerInputs() {
+            playerNamesDiv.innerHTML = '';
+            for (let i = 0; i < gameState.numPlayers; i++) {
+                const row = document.createElement('div');
+                row.className = 'player-input-row';
+                row.innerHTML = `
+                    <div class="player-avatar" style="background: ${PLAYER_COLORS[i]}">${PLAYER_AVATARS[i]}</div>
+                    <input type="text" class="player-input" placeholder="${PLAYER_DEFAULT_NAMES[i]}" data-player="${i}">
+                `;
+                playerNamesDiv.appendChild(row);
+            }
+        }
+
+        function setupEventListeners() {
+            document.getElementById('startBtn').addEventListener('click', startGame);
+            document.getElementById('menuBtn').addEventListener('click', backToMenu);
+            rollBtn.addEventListener('click', rollDice);
+            dice.addEventListener('click', rollDice);
+            document.getElementById('eventCloseBtn').addEventListener('click', closeEventModal);
+            document.getElementById('playAgainBtn').addEventListener('click', restartGame);
+            document.getElementById('backToMenuBtn').addEventListener('click', backToMenu);
+        }
+
+        // ===== INICIAR JOGO =====
+        function startGame() {
+            // Coletar nomes dos jogadores
+            gameState.players = [];
+            document.querySelectorAll('.player-input').forEach((input, i) => {
+                const name = input.value.trim() || PLAYER_DEFAULT_NAMES[i];
+                gameState.players.push({
+                    name: name,
+                    avatar: PLAYER_AVATARS[i],
+                    color: PLAYER_COLORS[i],
+                    position: 1
+                });
+            });
+
+            gameState.currentPlayer = 0;
+            gameState.skipNextTurn = new Array(gameState.numPlayers).fill(false);
+            gameState.gameOver = false;
+
+            // Trocar telas
+            startScreen.style.display = 'none';
+            gameScreen.style.display = 'flex';
+
+            // Construir tabuleiro
+            buildBoard();
+            updatePlayersBar();
+            updateCurrentPlayerDisplay();
+            renderPlayerTokens();
+        }
+
+        // ===== CONSTRUIR TABULEIRO =====
+        function buildBoard() {
+            board.innerHTML = '';
+
+            // Ordem das casas em formato serpente (vai e volta)
+            const cellOrder = [];
+            for (let row = 0; row < 6; row++) {
+                if (row % 2 === 0) {
+                    // Esquerda para direita
+                    for (let col = 0; col < 6; col++) {
+                        cellOrder.push(row * 6 + col + 1);
+                    }
+                } else {
+                    // Direita para esquerda
+                    for (let col = 5; col >= 0; col--) {
+                        cellOrder.push(row * 6 + col + 1);
+                    }
+                }
+            }
+
+            // Criar células
+            for (let i = 0; i < TOTAL_CELLS; i++) {
+                const cellNum = cellOrder[i];
+                const cell = document.createElement('div');
+                const special = SPECIAL_CELLS[cellNum];
+
+                cell.className = `cell cell-${special ? special.type : 'normal'}`;
+                cell.dataset.cell = cellNum;
+
+                if (special) {
+                    cell.innerHTML = `
+                        <span class="cell-number">${cellNum}</span>
+                        <span class="cell-icon">${special.icon}</span>
+                        <span class="cell-mini-text">${special.text}</span>
+                        <div class="players-on-cell"></div>
+                    `;
+                } else {
+                    cell.innerHTML = `
+                        <span class="cell-number">${cellNum}</span>
+                        <span class="cell-icon">🌿</span>
+                        <div class="players-on-cell"></div>
+                    `;
+                }
+
+                // Tooltip ao tocar/hover
+                cell.addEventListener('click', (e) => showCellInfo(cellNum, e));
+
+                board.appendChild(cell);
+            }
+        }
+
+        function showCellInfo(cellNum, e) {
+            const special = SPECIAL_CELLS[cellNum];
+            const tooltip = document.getElementById('cellTooltip');
+
+            if (special && special.description) {
+                tooltip.textContent = `${special.title}: ${special.description}`;
+                tooltip.style.display = 'block';
+                tooltip.style.left = `${Math.min(e.clientX, window.innerWidth - 210)}px`;
+                tooltip.style.top = `${e.clientY - 50}px`;
+
+                setTimeout(() => {
+                    tooltip.style.display = 'none';
+                }, 2000);
+            }
+        }
+
+        // ===== ATUALIZAR INTERFACE =====
+        function updatePlayersBar() {
+            playersBar.innerHTML = gameState.players.map((player, i) => `
+                <div class="player-card ${i === gameState.currentPlayer ? 'active' : ''}" id="playerCard${i}">
+                    <div class="card-avatar" style="background: ${player.color}">${player.avatar}</div>
+                    <div class="card-info">
+                        <div class="card-name">${player.name}</div>
+                        <div class="card-pos">Casa ${player.position}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateCurrentPlayerDisplay() {
+            const player = gameState.players[gameState.currentPlayer];
+            currentPlayerInfo.innerHTML = `
+                <div class="current-avatar" style="background: ${player.color}">${player.avatar}</div>
+                <div class="current-details">
+                    <div class="current-name" style="color: ${player.color}">${player.name}</div>
+                    <div class="current-position">Casa ${player.position} de ${TOTAL_CELLS}</div>
+                </div>
+            `;
+        }
+
+        function renderPlayerTokens() {
+            // Limpar todos os tokens
+            document.querySelectorAll('.players-on-cell').forEach(el => el.innerHTML = '');
+
+            // Adicionar tokens nas posições corretas
+            gameState.players.forEach((player, i) => {
+                const cell = document.querySelector(`[data-cell="${player.position}"] .players-on-cell`);
+                if (cell) {
+                    const token = document.createElement('div');
+                    token.className = 'player-token';
+                    token.id = `token${i}`;
+                    token.style.background = player.color;
+                    token.textContent = player.avatar;
+                    cell.appendChild(token);
+                }
+            });
+        }
+
+        // ===== LANÇAR DADO =====
+        async function rollDice() {
+            if (gameState.isRolling || gameState.gameOver) return;
+
+            // Verificar se jogador atual pula a vez
+            if (gameState.skipNextTurn[gameState.currentPlayer]) {
+                gameState.skipNextTurn[gameState.currentPlayer] = false;
+                showEvent({
+                    icon: '😴',
+                    title: 'Vez Pulada!',
+                    description: `${gameState.players[gameState.currentPlayer].name} estava descansando e perdeu a vez.`,
+                    effect: 0,
+                    type: 'neutral'
+                }, () => {
+                    nextPlayer();
+                });
+                return;
+            }
+
+            gameState.isRolling = true;
+            rollBtn.disabled = true;
+            dice.classList.add('rolling');
+
+            // Animação do dado
+            const rollDuration = 1000;
+            const intervalTime = 100;
+            let elapsed = 0;
+
+            const rollInterval = setInterval(() => {
+                dice.textContent = DICE_FACES[Math.floor(Math.random() * 6)];
+                elapsed += intervalTime;
+
+                if (elapsed >= rollDuration) {
+                    clearInterval(rollInterval);
+                    const result = Math.floor(Math.random() * 6) + 1;
+                    dice.textContent = DICE_FACES[result - 1];
+                    dice.classList.remove('rolling');
+
+                    setTimeout(() => movePlayer(result), 300);
+                }
+            }, intervalTime);
+        }
+
+        // ===== MOVER JOGADOR =====
+        async function movePlayer(steps) {
+            const player = gameState.players[gameState.currentPlayer];
+            const startPos = player.position;
+            let newPos = Math.min(startPos + steps, TOTAL_CELLS);
+
+            // Animação de movimento casa por casa
+            for (let pos = startPos + 1; pos <= newPos; pos++) {
+                player.position = pos;
+                renderPlayerTokens();
+                highlightCell(pos);
+                await delay(300);
+            }
+
+            // Verificar vitória
+            if (newPos >= TOTAL_CELLS) {
+                player.position = TOTAL_CELLS;
+                renderPlayerTokens();
+                showVictory();
+                return;
+            }
+
+            // Verificar casa especial
+            const special = SPECIAL_CELLS[newPos];
+            if (special && special.effect !== undefined) {
+                await delay(300);
+                handleSpecialCell(special, newPos);
+            } else {
+                finishTurn();
+            }
+        }
+
+        function highlightCell(cellNum) {
+            const cell = document.querySelector(`[data-cell="${cellNum}"]`);
+            if (cell) {
+                cell.classList.add('highlight');
+                setTimeout(() => cell.classList.remove('highlight'), 500);
+            }
+        }
+
+        // ===== CASAS ESPECIAIS =====
+        function handleSpecialCell(special, cellNum) {
+            let eventData = {
+                icon: special.icon,
+                title: special.title,
+                description: special.description,
+                effect: special.effect,
+                type: 'neutral'
+            };
+
+            // Determinar tipo do efeito
+            if (special.type === 'mystery') {
+                const mystery = MYSTERY_EFFECTS[Math.floor(Math.random() * MYSTERY_EFFECTS.length)];
+                eventData = {
+                    icon: mystery.icon,
+                    title: mystery.title,
+                    description: mystery.description,
+                    effect: mystery.effect,
+                    type: mystery.type
+                };
+            } else if (special.type === 'advance') {
+                eventData.type = 'positive';
+            } else if (special.type === 'back') {
+                eventData.type = 'negative';
+            } else if (special.type === 'bonus') {
+                eventData.type = 'positive';
+            } else if (special.type === 'skip') {
+                eventData.type = 'negative';
+            } else if (special.type === 'teleport') {
+                eventData.type = 'neutral';
+            }
+
+            showEvent(eventData, () => applyEffect(eventData.effect));
+        }
+
+        async function applyEffect(effect) {
+            const player = gameState.players[gameState.currentPlayer];
+
+            if (effect === 'skip') {
+                gameState.skipNextTurn[gameState.currentPlayer] = true;
+                finishTurn();
+            } else if (effect === 'extra') {
+                // Joga novamente
+                gameState.isRolling = false;
+                rollBtn.disabled = false;
+                updatePlayersBar();
+                updateCurrentPlayerDisplay();
+            } else if (typeof effect === 'number') {
+                if (effect > 6) {
+                    // Teletransporte
+                    player.position = effect;
+                    renderPlayerTokens();
+                    highlightCell(effect);
+                } else {
+                    // Avançar ou voltar
+                    const newPos = Math.max(1, Math.min(player.position + effect, TOTAL_CELLS));
+
+                    // Animar movimento
+                    const direction = effect > 0 ? 1 : -1;
+                    const steps = Math.abs(effect);
+
+                    for (let i = 0; i < steps; i++) {
+                        player.position = Math.max(1, Math.min(player.position + direction, TOTAL_CELLS));
+                        renderPlayerTokens();
+                        highlightCell(player.position);
+                        await delay(300);
+                    }
+
+                    // Verificar vitória após movimento extra
+                    if (player.position >= TOTAL_CELLS) {
+                        showVictory();
+                        return;
+                    }
+                }
+                finishTurn();
+            } else {
+                finishTurn();
+            }
+        }
+
+        // ===== PRÓXIMO JOGADOR =====
+        function finishTurn() {
+            nextPlayer();
+            gameState.isRolling = false;
+            rollBtn.disabled = false;
+            updatePlayersBar();
+            updateCurrentPlayerDisplay();
+        }
+
+        function nextPlayer() {
+            gameState.currentPlayer = (gameState.currentPlayer + 1) % gameState.numPlayers;
+            updatePlayersBar();
+            updateCurrentPlayerDisplay();
+        }
+
+        // ===== MODAIS =====
+        function showEvent(data, callback) {
+            document.getElementById('eventIcon').textContent = data.icon;
+            document.getElementById('eventTitle').textContent = data.title;
+            document.getElementById('eventDescription').textContent = data.description;
+
+            const effectEl = document.getElementById('eventEffect');
+            if (data.effect === 'skip') {
+                effectEl.textContent = '⏭️ Perde a próxima vez';
+                effectEl.className = 'event-effect effect-negative';
+            } else if (data.effect === 'extra') {
+                effectEl.textContent = '🎲 Jogue novamente!';
+                effectEl.className = 'event-effect effect-positive';
+            } else if (typeof data.effect === 'number') {
+                if (data.effect > 6) {
+                    effectEl.textContent = `🌀 Vai para casa ${data.effect}`;
+                    effectEl.className = 'event-effect effect-neutral';
+                } else if (data.effect > 0) {
+                    effectEl.textContent = `↗️ +${data.effect} casas`;
+                    effectEl.className = 'event-effect effect-positive';
+                } else if (data.effect < 0) {
+                    effectEl.textContent = `↙️ ${data.effect} casas`;
+                    effectEl.className = 'event-effect effect-negative';
+                } else {
+                    effectEl.textContent = '😌 Nada acontece';
+                    effectEl.className = 'event-effect effect-neutral';
+                }
+            }
+
+            eventModal.style.display = 'flex';
+            eventModal.onclick = null;
+            document.getElementById('eventCloseBtn').onclick = () => {
+                eventModal.style.display = 'none';
+                if (callback) callback();
+            };
+        }
+
+        function closeEventModal() {
+            eventModal.style.display = 'none';
+        }
+
+        function showVictory() {
+            gameState.gameOver = true;
+            const winner = gameState.players[gameState.currentPlayer];
+
+            document.getElementById('winnerName').innerHTML = `
+                <span style="color: ${winner.color}">${winner.avatar} ${winner.name}</span>
+            `;
+
+            // Marcar jogador como vencedor
+            document.getElementById(`playerCard${gameState.currentPlayer}`).classList.add('winner');
+
+            victoryModal.style.display = 'flex';
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ff9ff3'];
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+
+        // ===== REINICIAR / MENU =====
+        function restartGame() {
+            victoryModal.style.display = 'none';
+
+            // Resetar posições
+            gameState.players.forEach(p => p.position = 1);
+            gameState.currentPlayer = 0;
+            gameState.skipNextTurn = new Array(gameState.numPlayers).fill(false);
+            gameState.gameOver = false;
+            gameState.isRolling = false;
+
+            rollBtn.disabled = false;
+            dice.textContent = '🎲';
+
+            updatePlayersBar();
+            updateCurrentPlayerDisplay();
+            renderPlayerTokens();
+        }
+
+        function backToMenu() {
+            victoryModal.style.display = 'none';
+            eventModal.style.display = 'none';
+            gameScreen.style.display = 'none';
+            startScreen.style.display = 'flex';
+
+            // Resetar estado
+            gameState.isRolling = false;
+            gameState.gameOver = false;
+            dice.textContent = '🎲';
+            rollBtn.disabled = false;
+        }
+
+        // ===== UTILITÁRIOS =====
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // Iniciar quando a página carregar
+        init();
+    </script>
+</body>
+</html>
